@@ -187,7 +187,7 @@ namespace PainterTool.ComponentModules {
 
             "Atlased Texture {0}*{0}".F(atlasRows).PL("Shader has _ATLASED define").Write();
 
-            if ("Undo".PL().Click().Nl())
+            if ("Undo".PL().Click().NL())
                 m.DisableKeyword(PainterShaderVariables.UV_ATLASED);
 
             var id = p.TexMeta;
@@ -199,7 +199,7 @@ namespace PainterTool.ComponentModules {
             
             "Render Texture painting does not yet support Atlas Editing".PL().WriteWarning();
             
-            pegi.Nl();
+            pegi.NL();
         }
        
         #endregion
@@ -241,21 +241,21 @@ namespace PainterTool.ComponentModules {
             {
                 var a = MaterialAtlases.inspectedAtlas;
 
-                atlasedField.PL().ToggleIcon(ref enabled).Nl();
+                atlasedField.PL().ToggleIcon(ref enabled).NL();
 
                 if (!enabled)
                     return;
 
-                pegi.Select_Index(ref originField, a.originalTextures).Nl();
+                pegi.Select_Index(ref originField, a.originalTextures).NL();
 
                 pegi.Space();
 
-                "Atlas".PL().Enter_Inspect(AtlasCreator).Nl();
+                "Atlas".PL().Enter_Inspect(AtlasCreator).NL();
 
                 if (!context.IsAnyEntered)
                 {
                     "Atlases".ConstL().Select_Index(ref atlasCreatorId, Painter.Data.atlases);
-                    if (Icon.Add.Click("Create new Atlas").Nl())
+                    if (Icon.Add.Click("Create new Atlas").NL())
                     {
                         atlasCreatorId = Painter.Data.atlases.Count;
                         var ac = new AtlasTextureCreator(atlasedField + " for " + a.name);
@@ -269,10 +269,10 @@ namespace PainterTool.ComponentModules {
                     var t = a.originalMaterial.Get(a.originalTextures[originField]);
                     if (t && t is Texture2D)
                         Icon.Done.Draw();
-                    else "Will use Color".PL().Edit(ref col).Nl();
+                    else "Will use Color".PL().Edit(ref col).NL();
                 }
                 else
-                    "Color".PL("Color that will be used instead of a texture.", 35).Edit(ref col).Nl();
+                    "Color".PL("Color that will be used instead of a texture.", 35).Edit(ref col).NL();
             }
         }
 
@@ -548,9 +548,9 @@ namespace PainterTool.ComponentModules {
                 OnChangeMaterial();
             }
 
-            "Name".ConstL().Edit(ref name).Nl();
+            "Name".ConstL().Edit(ref name).NL();
 
-            if ("Hint".PL().IsFoldout(ref _showHint).Nl())
+            if ("Hint".PL().IsFoldout(ref _showHint).NL())
             {
 
                 ("If you don't set Atlased Material(Destination)  it will try to create a copy of current material and set isAtlased toggle on it, if it has one." +
@@ -559,7 +559,7 @@ namespace PainterTool.ComponentModules {
                     "Also if light looks smudged, rebuild the light.").PL().Write_Hint();
             }
 
-            if (("Atlased Material".ConstL().Edit(ref _atlasedMaterial).Nl() ||
+            if (("Atlased Material".ConstL().Edit(ref _atlasedMaterial).NL() ||
                 (_atlasedMaterial && _atlasedMaterial.shader != _atlasedShader))) 
                 OnChangeMaterial();
             
@@ -577,18 +577,18 @@ namespace PainterTool.ComponentModules {
                     else if (mats.Length > 0)
                         "Source Material".PL("Sub Mesh which will be converted", 90).Write( mats[0]);
                 }
-                pegi.Nl();
+                pegi.NL();
                 pegi.Space();
-                pegi.Nl();
+                pegi.NL();
             }
 
 
 
             pegi.Space();
-            pegi.Nl();
+            pegi.NL();
 
             foreach (var f in _fields)
-                f.Nested_Inspect().Nl();
+                f.Nested_Inspect().NL();
 
             "Mesh Profiles [{0}]".F(Painter.Data.meshPackagingSolutions.Count).PL()
                 .Select_iGotName(ref _matAtlasProfile, Painter.Data.meshPackagingSolutions);
@@ -596,7 +596,7 @@ namespace PainterTool.ComponentModules {
             if (Icon.Refresh.Click("Refresh Mesh Packaging Solutions"))
                 Painter.Data.ResetMeshPackagingProfiles();
 
-            pegi.Nl();
+            pegi.NL();
 
             if (DestinationMaterial && !DestinationMaterial.HasProperty(PainterShaderVariables.isAtlasedProperty))
             {
@@ -950,19 +950,19 @@ namespace PainterTool.ComponentModules {
             {
                 if (!context.IsAnyEntered)
                 {
-                    "Atlas size:".PL().Edit_Delayed(ref _atlasSize, 80).Nl();
+                    "Atlas size:".PL().Edit_Delayed(ref _atlasSize, 80).NL();
                     _atlasSize = Mathf.ClosestPowerOfTwo(Mathf.Clamp(_atlasSize, 512, 4096));
 
-                    if ("Textures size:".PL().Edit_Delayed(ref _textureSize, 80).Nl())
+                    if ("Textures size:".PL().Edit_Delayed(ref _textureSize, 80).NL())
 
                         _textureSize = Mathf.ClosestPowerOfTwo(Mathf.Clamp(_textureSize, 32, _atlasSize / 2));
 
                     AdjustListSize();
                 }
 
-                _texturesMeta.Enter_List(textures).Nl();
+                _texturesMeta.Enter_List(textures).NL();
 
-                if ("Textures:".PL().IsFoldout().Nl())
+                if ("Textures:".PL().IsFoldout().NL())
                 {
                     AdjustListSize();
                     var max = TextureCount;
@@ -978,19 +978,19 @@ namespace PainterTool.ComponentModules {
                         if (!t.texture)
                             pegi.Edit(ref t.color);
 
-                        pegi.Nl();
+                        pegi.NL();
                     }
                 }
 
-                pegi.Nl();
-                "Is Color Atlas:".PL().ToggleIcon(ref _sRgb).Nl();
+                pegi.NL();
+                "Is Color Atlas:".PL().ToggleIcon(ref _sRgb).NL();
 
-                if ("Generate".PL().Click().Nl())
+                if ("Generate".PL().Click().NL())
                     ReconstructAsset();
 
 #if UNITY_EDITOR
                 if (aTexture)
-                    ("Atlas At " + UnityEditor.AssetDatabase.GetAssetPath(aTexture)).PL().Edit(ref aTexture, false).Nl();
+                    ("Atlas At " + UnityEditor.AssetDatabase.GetAssetPath(aTexture)).PL().Edit(ref aTexture, false).NL();
 #endif
 
             }

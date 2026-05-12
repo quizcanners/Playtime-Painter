@@ -75,7 +75,7 @@ namespace PainterTool.MeshEditing
             // "Mode".PegiLabel(40).Edit_Enum(ref _detectionMode).Nl();
 
             InspectDetectionMode();
-            pegi.Nl();
+            pegi.NL();
 
             if (_detectionMode != DetectionMode.Points)
             {
@@ -84,21 +84,21 @@ namespace PainterTool.MeshEditing
 
             if (MeshEditorManager.MeshTool.ShowGrid)
             {
-                "Snap to grid (Use XZ to toggle grid orientation)".PL().ToggleIcon(ref sd.snapToGrid).Nl();
+                "Snap to grid (Use XZ to toggle grid orientation)".PL().ToggleIcon(ref sd.snapToGrid).NL();
 
                 if (sd.snapToGrid)
                     "Size".ConstL().Edit(ref sd.gridSize);
             }
 
-            pegi.Nl();
+            pegi.NL();
 
-            "Pixel-Perfect".PL("New vertex will have UV coordinate rounded to half a pixel.").ToggleIcon(ref Painter.Data.pixelPerfectMeshEditing).Nl();
+            "Pixel-Perfect".PL("New vertex will have UV coordinate rounded to half a pixel.").ToggleIcon(ref Painter.Data.pixelPerfectMeshEditing).NL();
 
-            "Insert vertices".PL("Will split triangles and edges by inserting vertices").ToggleIcon(ref _addToTrianglesAndLines).Nl();
+            "Insert vertices".PL("Will split triangles and edges by inserting vertices").ToggleIcon(ref _addToTrianglesAndLines).NL();
 
-            "Add Unique:".PL().ToggleIcon(ref Painter.Data.newVerticesUnique).Nl();
+            "Add Unique:".PL().ToggleIcon(ref Painter.Data.newVerticesUnique).NL();
 
-            if ("All shared if same UV".PL("Will only merge vertices if they have same UV").Click().Nl())
+            if ("All shared if same UV".PL("Will only merge vertices if they have same UV").Click().NL())
             {
                 em.AllVerticesSharedIfSameUV();
                 em.Dirty = true;
@@ -112,7 +112,7 @@ namespace PainterTool.MeshEditing
                 Painter.Data.newVerticesUnique = false;
             }
 
-            if ("All unique".PL(toolTip: "If vertex belongs to more then one triangle, a new vertex will be created for each of the extra triangle.").ClickConfirm(confirmationTag: "AllUnq").Nl())
+            if ("All unique".PL(toolTip: "If vertex belongs to more then one triangle, a new vertex will be created for each of the extra triangle.").ClickConfirm(confirmationTag: "AllUnq").NL())
             {
                 foreach (var t in EditedMesh.triangles)
                     em.GiveTriangleUniqueVertices(t);
@@ -120,7 +120,7 @@ namespace PainterTool.MeshEditing
                 Painter.Data.newVerticesUnique = true;
             }
 
-            "Add Smooth:".PL().ToggleIcon(ref Painter.Data.newVerticesSmooth).Nl();
+            "Add Smooth:".PL().ToggleIcon(ref Painter.Data.newVerticesSmooth).NL();
 
             if ("Sharp All".PL(toolTip: "Normal vectors will be different for each triangle when possible (when vertex/normal data is not shared with another triangle).").ClickConfirm(confirmationTag: "AllSrp"))
             {
@@ -131,7 +131,7 @@ namespace PainterTool.MeshEditing
                 Painter.Data.newVerticesSmooth = false;
             }
 
-            if ("Smooth All".PL(toolTip: "All edge normals will be smooth even when a triangle can afford to have a different one.").ClickConfirm(confirmationTag: "AllSmth").Nl())
+            if ("Smooth All".PL(toolTip: "All edge normals will be smooth even when a triangle can afford to have a different one.").ClickConfirm(confirmationTag: "AllSmth").NL())
             {
                 foreach (var vr in EditedMesh.meshPoints)
                     vr.smoothNormal = true;
@@ -142,9 +142,9 @@ namespace PainterTool.MeshEditing
 
             if ("Auto Bevel".PL().Click())
                 SharpFacesTool.AutoAssignDominantNormalsForBeveling();
-            "Sensitivity".ConstL().Edit(ref Painter.Data.bevelDetectionSensitivity, 3, 30).Nl();
+            "Sensitivity".ConstL().Edit(ref Painter.Data.bevelDetectionSensitivity, 3, 30).NL();
 
-            pegi.Nl();
+            pegi.NL();
         }
 
         #endregion

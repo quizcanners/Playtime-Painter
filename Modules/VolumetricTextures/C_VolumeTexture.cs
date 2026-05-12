@@ -40,7 +40,7 @@ namespace PainterTool {
             public readonly Gate.DirtyVersion LocationForSorting_Version = new();
             public readonly Gate.Vector3Value LocationForSortingGate_Gate = new();
 
-            public readonly Gate.Frame PositionUpdate = new(Gate.InitialValue.StartArmed);
+            public readonly Gate.Frame PositionUpdate = new();
             //public bool PosAndSize = false;
           
             public readonly Gate.Vector3Value PreviousPosition = new();
@@ -285,13 +285,13 @@ namespace PainterTool {
 
             void IPEGI.Inspect()
             {
-                _property?.Nested_Inspect().Nl();
+                _property?.Nested_Inspect().NL();
 
                 if (_texture && _texture is RenderTexture && Icon.Clear.Click())
                         RenderTextureBuffersManager.Blit(Color.clear, _texture as RenderTexture);
 
 
-                pegi.Draw(_texture, width: 256, alphaBlend: false).Nl();
+                pegi.Draw(_texture, width: 256, alphaBlend: false).NL();
             }
 
             public void SetGlobalTexture(VolumeCubeMapped.Direction dir) 
@@ -409,7 +409,7 @@ namespace PainterTool {
 
         public Vector4 GetPositionAndSizeForShader() 
         {
-            if (!Dirty.PositionUpdate.TryEnter())
+            if (!Dirty.PositionUpdate.TryConsume())
                 return posNSizeCached;
 
             Vector3 pos;
@@ -459,7 +459,7 @@ namespace PainterTool {
         protected virtual void VolumeDocumentation()
         {
             "In this context Volumes are Textures2D and RenderTextures that are used as".PL().WriteBig();
-            " 3D Textures ".PL().ClickLink("https://docs.unity3d.com/Manual/class-Texture3D.html").Nl();
+            " 3D Textures ".PL().ClickLink("https://docs.unity3d.com/Manual/class-Texture3D.html").NL();
                ("3D Textures are not supported on most mobile devices. That is why this trick with Texture2D is used " +
                 " The texture is sampled using World Space Position. Currently I implemented it to use only one volume per scene." +
                 " It will use global shader parameters to set all the values. This makes it easier to manage." +
@@ -469,20 +469,20 @@ namespace PainterTool {
         public virtual void Inspect()
         {
             if (Application.isPlaying && !all.Contains(this))
-                "Not registered in the list of volumes".PL().WriteWarning().Nl();
+                "Not registered in the list of volumes".PL().WriteWarning().NL();
 
             using (context.StartContext())
             {
                 var changed = pegi.ChangeTrackStart();
 
-                pegi.FullWindow.DocumentationClickOpen(VolumeDocumentation).Nl();
+                pegi.FullWindow.DocumentationClickOpen(VolumeDocumentation).NL();
 
                 if (_textureInShaderr != null)
                 {
                     if (Icon.Delete.Click())
                         _textureInShaderr = null;
 
-                    _textureInShaderr.ToString().PL().Nl();
+                    _textureInShaderr.ToString().NL();
                 }
 
                 if (_searchedForPainter)
@@ -504,7 +504,7 @@ namespace PainterTool {
                             _painter = gameObject.AddComponent<PainterComponent>();
                     }
 
-                    pegi.Nl();
+                    pegi.NL();
                 }
                 else
                 {
@@ -516,7 +516,7 @@ namespace PainterTool {
                     }
 
                     var mod = _painter.GetModule<VolumeTextureComponentModule>();
-                    if (!mod.volumeTexture && "Assign volume texture to painter".PL().Click().Nl())
+                    if (!mod.volumeTexture && "Assign volume texture to painter".PL().Click().NL())
                         mod.volumeTexture = this;
 
                     if (mod.volumeTexture)
@@ -528,7 +528,7 @@ namespace PainterTool {
                             mod.volumeTexture = null;
                     }
 
-                    pegi.Nl();
+                    pegi.NL();
                 }
 
                 if (context.IsAnyEntered == false)
@@ -540,36 +540,36 @@ namespace PainterTool {
                     pegi.FullWindow
                         .DocumentationClickOpen("For Baking optimisations, how often position is changed");
 
-                    pegi.Nl();
+                    pegi.NL();
                 }
 
 
-                if ("Volume Texture ({0})".F(Texture ? StringId : "NULL").PL().IsEntered().Nl())
+                if ("Volume Texture ({0})".F(Texture ? StringId : "NULL").PL().IsEntered().NL())
                 {
                     if (!cubeArray)
                     {
-                        if ("Create Cubemap Array".PL().Click().Nl())
+                        if ("Create Cubemap Array".PL().Click().NL())
                             ToTextureArray();
                     }
                     else
-                        pegi.Edit_Property(() => cubeArray, this).Nl();
+                        pegi.Edit_Property(() => cubeArray, this).NL();
 
                     var n = StringId;
-                    if ("Name".ConstL().Edit_Delayed(ref n).Nl())
+                    if ("Name".ConstL().Edit_Delayed(ref n).NL())
                         StringId = n;
 
-                    PositionAndScaleProperty.ToString().PL().Write_ForCopy().Nl();
+                    PositionAndScaleProperty.ToString().PL().Write_ForCopy().NL();
 
-                    SlicesShadeProperty.ToString().PL().Write_ForCopy().Nl();
+                    SlicesShadeProperty.ToString().PL().Write_ForCopy().NL();
 
                     var tex = Texture;
-                    if ("Texture".ConstL().Edit(ref tex).Nl())
+                    if ("Texture".ConstL().Edit(ref tex).NL())
                         Texture = tex;
 
-                    if ("Volume Scale".ConstL().Edit_Delayed(ref size).Nl())
+                    if ("Volume Scale".ConstL().Edit_Delayed(ref size).NL())
                         size = Mathf.Max(0.0001f, size);
 
-                    "Last Value: {0}".F(posNSizeCached).PL().Nl();
+                    "Last Value: {0}".F(posNSizeCached).NL();
 
                     if (Texture)
                     {
@@ -610,10 +610,10 @@ namespace PainterTool {
                     { 
                         if (!Singleton.Get<Singleton_TexturesPool>())
                         {
-                            pegi.Nl();
+                            pegi.NL();
                             "Texture Width".ConstL().Edit(ref _tmpWidth);
 
-                            if ("Create Pool".PL().Click().Nl())
+                            if ("Create Pool".PL().Click().NL())
                             {
                                 _tmpWidth = Mathf.ClosestPowerOfTwo(Mathf.Clamp(_tmpWidth, 128, 2048));
                                 Singleton_TexturesPool.ForcedInstance.defaultWidth = _tmpWidth;
@@ -621,24 +621,24 @@ namespace PainterTool {
                         }
                         else
                         {
-                            Singleton.Get<Singleton_TexturesPool>().Nested_Inspect().Nl();
+                            Singleton.Get<Singleton_TexturesPool>().Nested_Inspect().NL();
                         }
                     }
-                    pegi.Nl();
+                    pegi.NL();
 
-                    "Slices:".PL("How texture will be sliced for height", 80).Edit(ref hSlices, 1, 8).Nl();
+                    "Slices:".PL("How texture will be sliced for height", 80).Edit(ref hSlices, 1, 8).NL();
 
                     if (Mathf.IsPowerOfTwo(hSlices))
-                        "When not power of 2, the result may be imperfect".PL().Write_Hint().Nl();
+                        "When not power of 2, the result may be imperfect".PL().Write_Hint().NL();
 
                     if (changed)
                         UpdateImageMeta();
 
                     var w = SliceWidth;
-                    ("Will result in X:{0} Z:{0} Y:{1} volume".F(w,TextureHeight)).PL().Nl();
+                    ("Will result in X:{0} Z:{0} Y:{1} volume".F(w,TextureHeight)).NL();
 
                     pegi.Draw(tex, width: 256);
-                    pegi.Nl();
+                    pegi.NL();
                 }
 
                 if (changed | Icon.Refresh.Click("Update Materials"))
@@ -646,7 +646,7 @@ namespace PainterTool {
                     Dirty.ShaderData.IsDirty = true;
                 }
 
-                pegi.Nl();
+                pegi.NL();
             }
         }
         

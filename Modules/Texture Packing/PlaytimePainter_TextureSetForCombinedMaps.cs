@@ -46,40 +46,40 @@ namespace PainterTool.TexturePacking
         void IPEGI.Inspect()
         {
 
-            pegi.Nl();
+            pegi.NL();
 
-            "Diffuse".PL("Texture that contains Color of your object. Usually used in _MainTex field.", 70).Edit( ref diffuse).Nl();
+            "Diffuse".PL("Texture that contains Color of your object. Usually used in _MainTex field.", 70).Edit( ref diffuse).NL();
             "Height".PL("Greyscale Texture which represents displacement of your surface. Can be used for parallax effect" +
-                "or height based terrain blending.", 70).Edit(ref heightMap).Nl();
+                "or height based terrain blending.", 70).Edit(ref heightMap).NL();
             "Normal".PL("Normal map - a pinkish texture which modifies normal vector, adding a sense of relief. Normal can also be " +
-                "generated from Height", 70).Edit( ref normalMap).Nl();
-            "Gloss".PL("How smooth the surface is. Polished metal - is very smooth, while rubber is usually not.", 70).Edit( ref gloss).Nl();
-            "Reflectivity".PL("Best used to add a feel of wear to the surface. Reflectivity blocks some of the incoming light.", 70).Edit( ref reflectivity).Nl();
+                "generated from Height", 70).Edit( ref normalMap).NL();
+            "Gloss".PL("How smooth the surface is. Polished metal - is very smooth, while rubber is usually not.", 70).Edit( ref gloss).NL();
+            "Reflectivity".PL("Best used to add a feel of wear to the surface. Reflectivity blocks some of the incoming light.", 70).Edit( ref reflectivity).NL();
             "Ambient".PL("Ambient is an approximation of how much light will fail to reach a given segment due to it's indentation in the surface. " +
-            "Ambient map may look a bit similar to height map in some cases, but will more clearly outline shapes on the surface.", 70).Edit( ref ambient).Nl();
-            "Last Result".PL("Whatever you produce, will be stored here, also it can be reused.", 70).Edit( ref lastProduct).Nl();
+            "Ambient map may look a bit similar to height map in some cases, but will more clearly outline shapes on the surface.", 70).Edit( ref ambient).NL();
+            "Last Result".PL("Whatever you produce, will be stored here, also it can be reused.", 70).Edit( ref lastProduct).NL();
 
 
             var firstTex = GetAnyTexture();
-            "width:".PL().Edit(ref width).Nl();
-            "height".PL().Edit(ref height).Nl();
-            if (firstTex && "Match Source".PL().Click().Nl())
+            "width:".PL().Edit(ref width).NL();
+            "height".PL().Edit(ref height).NL();
+            if (firstTex && "Match Source".PL().Click().NL())
             {
                 width = firstTex.width;
                 height = firstTex.height;
             }
 
-            "is Color".PL().Toggle(ref isColor).Nl();
+            "is Color".PL().Toggle(ref isColor).NL();
 
             if (!Painter.Data) 
             {
-                "No Painter Config".PL().WriteWarning().Nl();
+                "No Painter Config".PL().WriteWarning().NL();
                 return;
             }
 
             pegi.Select_Index(ref selectedProfile, Painter.Data.texturePackagingSolutions);
 
-            if (Icon.Add.Click("New Texture Packaging Profile").Nl())
+            if (Icon.Add.Click("New Texture Packaging Profile").NL())
             {
                 QcSharp.AddWithUniqueStringIdAndIndex(Painter.Data.texturePackagingSolutions);
                 selectedProfile = Painter.Data.texturePackagingSolutions.Count - 1;
@@ -88,7 +88,7 @@ namespace PainterTool.TexturePacking
 
             if ((selectedProfile < Painter.Data.texturePackagingSolutions.Count))
             {
-                if (pegi.Nested_Inspect(()=> Painter.Data.texturePackagingSolutions[selectedProfile].Inspect(this)).Nl())
+                if (pegi.Nested_Inspect(()=> Painter.Data.texturePackagingSolutions[selectedProfile].Inspect(this)).NL())
                     Painter.Data.SetToDirty();
             }
         }

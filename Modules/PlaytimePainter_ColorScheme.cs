@@ -78,7 +78,7 @@ namespace PainterTool
                 if (rowCount > rowLimit)
                 {
                     rowCount = 0;
-                    pegi.Nl();
+                    pegi.NL();
                 }
             }
 
@@ -89,7 +89,7 @@ namespace PainterTool
                 Icon.SaveAsNew.Click(() => _colors.Add(curColor));
             }
 
-            pegi.Nl();
+            pegi.NL();
 
         }
         

@@ -113,9 +113,9 @@ namespace PainterTool.MeshEditing
                     case "ew1": edgeWeight[1] = data.ToFloat(); break;
                     case "ew2": edgeWeight[2] = data.ToFloat(); break;
                     case "sub": data.ToInt(ref subMeshIndex); break;
-                    case "0": vertexes[0] = MeshData.decodedEditableMesh.uvsByFinalIndex[data.ToInt()]; break;
-                    case "1": vertexes[1] = MeshData.decodedEditableMesh.uvsByFinalIndex[data.ToInt()]; break;
-                    case "2": vertexes[2] = MeshData.decodedEditableMesh.uvsByFinalIndex[data.ToInt()]; break;
+                    case "0": vertexes[0] = MeshData.decodedEditableMesh.uvsByFinalIndex.TryGetValue(data.ToInt(), out var val) ? val : null; break;
+                    case "1": vertexes[1] = MeshData.decodedEditableMesh.uvsByFinalIndex.TryGetValue(data.ToInt(), out var val1) ? val1 : null; break;
+                    case "2": vertexes[2] = MeshData.decodedEditableMesh.uvsByFinalIndex.TryGetValue(data.ToInt(), out var val2) ? val2 : null; break;
                 }
             }
 

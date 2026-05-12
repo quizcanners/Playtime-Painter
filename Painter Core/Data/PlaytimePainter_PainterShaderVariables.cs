@@ -79,7 +79,7 @@ namespace PainterTool
 
         public static void Inspect() 
         {
-            "Painting to:".PL().Nl();
+            "Painting to:".NL();
             DESTINATION_BUFFER.Inspect();
 
            

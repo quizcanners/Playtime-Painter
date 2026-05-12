@@ -225,7 +225,7 @@ namespace PainterTool
         public override void ShowHideSectionInspect()
         {
             "Recording/Playback".PL("Show options for brush recording").ToggleIcon(
-                ref showRecording).Nl();
+                ref showRecording).NL();
         }
 
         public override void BrushConfigPEGI(PainterComponent painter)
@@ -239,11 +239,11 @@ namespace PainterTool
                     return;
 
 
-                pegi.Nl();
+                pegi.NL();
 
                 if (playbackMetas.Count > 0)
                 {
-                    "Playback In progress".PL().Nl();
+                    "Playback In progress".NL();
 
                     if (Icon.Close.Click("Cancel All Playbacks", 20))
                         CancelAllPlaybacks();
@@ -291,15 +291,15 @@ namespace PainterTool
                     }
                 }
 
-                pegi.Nl();
+                pegi.NL();
                 pegi.Space();
-                pegi.Nl();
+                pegi.NL();
             }
 
 
             if (recording)
             {
-                ("Recording... " + recordedStrokes.Count + " vectors").PL().Nl();
+                ("Recording... " + recordedStrokes.Count + " vectors").NL();
                 "Will Save As".ConstL().Edit(ref parentMeta.saveName);
 
                 if (Icon.Close.Click("Stop, don't save"))
@@ -307,7 +307,7 @@ namespace PainterTool
                 if (Icon.Done.Click("Finish & Save"))
                     SaveRecording();
 
-                pegi.Nl();
+                pegi.NL();
             }
         }
 

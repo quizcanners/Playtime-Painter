@@ -158,11 +158,11 @@ namespace PainterTool {
                     var usingDecals = target == TexTarget.RenderTexture && brushType.IsUsingDecals;
                     bool cpuBlit = target == TexTarget.Texture2D;
 
-                    pegi.Nl();
+                    pegi.NL();
 
                     if (target == TexTarget.RenderTexture)
                         MsgPainter.Sharpness.GetText().PL("Makes edges more rough.", 70)
-                            .Edit( ref InspectedBrush.hardness, 1f, 5f).Nl();
+                            .Edit( ref InspectedBrush.hardness, 1f, 5f).NL();
 
                     var txt = (usingDecals ? "Tint alpha" : MsgPainter.Flow.GetText());
 
@@ -170,7 +170,7 @@ namespace PainterTool {
 
                     pegi.Nested_Inspect_Value(ref InspectedBrush._dFlow);
             
-                    pegi.Nl();
+                    pegi.NL();
 
                     var is3D = InspectedBrush.Is3DBrush(id);
 
@@ -209,16 +209,16 @@ namespace PainterTool {
                         }
                     }
 
-                    pegi.Nl();
+                    pegi.NL();
 
                     if (blitMode.UsingSourceTexture && (id == null || id.TargetIsRenderTexture()))
                         MsgPainter.CopyFrom.GetText().ConstL().SelectOrAdd(ref InspectedBrush.selectedSourceTexture,
                                 ref Painter.Data.sourceTextures)
-                            .Nl();
+                            .NL();
                 }
 
 
-                pegi.Nl();
+                pegi.NL();
             }
 
             #endregion
@@ -392,9 +392,9 @@ namespace PainterTool {
             
             protected override void Inspect()
             {
-                base.Inspect(); pegi.Nl();
+                base.Inspect(); pegi.NL();
                 var txt = MsgPainter.BlurAmount.GetText();
-                txt.PL().ApproxWidth().Edit( ref InspectedBrush.blurAmount, 1f, 8f).Nl();
+                txt.PL().ApproxWidth().Edit( ref InspectedBrush.blurAmount, 1f, 8f).NL();
             }
 
             #endregion
@@ -463,17 +463,17 @@ namespace PainterTool {
                 if (!InspectedPainter)
                     return;
 
-                pegi.Nl();
+                pegi.NL();
 
-                "Mask Size: ".ConstL().Edit(ref Painter.Data.samplingMaskSize).Nl();
+                "Mask Size: ".ConstL().Edit(ref Painter.Data.samplingMaskSize).NL();
 
                 Painter.Data.samplingMaskSize.Clamp(1, 512);
 
-                "Color Set On".ConstL().Edit_Enum(ref method).Nl();
+                "Color Set On".ConstL().Edit_Enum(ref method).NL();
 
                 if (method == ColorSetMethod.Manual)
                 {
-                    "CurrentPixel".ConstL().Edit(ref currentPixel).Nl();
+                    "CurrentPixel".ConstL().Edit(ref currentPixel).NL();
 
                     var ssize = Painter.Data.samplingMaskSize;
 
@@ -494,7 +494,7 @@ namespace PainterTool {
                         InspectedPainter.UpdateTilingToMaterial();
                     }
 
-                    if (InspectedPainter != null && "Generate Default".PL().Click().Nl())
+                    if (InspectedPainter != null && "Generate Default".PL().Click().NL())
                     {
                         var pix = id.Pixels;
 
@@ -541,7 +541,7 @@ namespace PainterTool {
                     }
                 }
 
-                pegi.Nl();
+                pegi.NL();
             }
 
             #endregion
@@ -609,8 +609,8 @@ namespace PainterTool {
             protected override void Inspect()
             {
                 base.Inspect();
-                pegi.Nl();
-                "Bloom Radius".ConstL().Edit(ref InspectedBrush.blurAmount, 1f, 8f).Nl();
+                pegi.NL();
+                "Bloom Radius".ConstL().Edit(ref InspectedBrush.blurAmount, 1f, 8f).NL();
             }
 
             #endregion
@@ -664,9 +664,9 @@ namespace PainterTool {
                 if (!depthCamera)
                 {
                     "Projector brush needs Projector Camera to be in the scene".PL().WriteWarning();
-                    pegi.Nl();
+                    pegi.NL();
 
-                    if ("Create Projector Camera".PL().Click().Nl())
+                    if ("Create Projector Camera".PL().Click().NL())
                     {
                         QcUnity.Instantiate<Singleton_DepthProjectorCamera>();
                     }
@@ -674,7 +674,7 @@ namespace PainterTool {
                 else
                 {
 
-                    "Projector:".PL().Nl();
+                    "Projector:".NL();
 
 #if UNITY_EDITOR
                     if (Application.isPlaying && UnityEditor.EditorApplication.isPaused && depthCamera._projectFromMainCamera)
@@ -684,7 +684,7 @@ namespace PainterTool {
 #endif
 
                         if (Brush.showAdvanced)
-                        "Paint only visible (by Projector)".PL().ToggleIcon(ref Painter.Data.useDepthForProjector).Nl();
+                        "Paint only visible (by Projector)".PL().ToggleIcon(ref Painter.Data.useDepthForProjector).NL();
 
                     var painter = PainterComponent.inspected;
 
@@ -696,15 +696,15 @@ namespace PainterTool {
                     if (Icon.Delete.Click("Delete Projector Camera"))
                         depthCamera.gameObject.DestroyWhatever();
                     else
-                       pegi.Nested_Inspect(depthCamera.Inspect_PainterShortcut, depthCamera).Nl();
+                       pegi.Nested_Inspect(depthCamera.Inspect_PainterShortcut, depthCamera).NL();
 
                     pegi.Line(Color.black);
-                    pegi.Nl();
+                    pegi.NL();
 
                 }
 
                 base.Inspect();
-                pegi.Nl();
+                pegi.NL();
             }
 
 #endregion
@@ -736,11 +736,11 @@ namespace PainterTool {
             protected override void Inspect()
             {
                 base.Inspect(); 
-                pegi.Nl();
+                pegi.NL();
 
                 var txt = MsgPainter.SpreadSpeed.GetText();
 
-                txt.PL().ApproxWidth().Edit( ref InspectedBrush.blurAmount, 1f, 8f).Nl();
+                txt.PL().ApproxWidth().Edit( ref InspectedBrush.blurAmount, 1f, 8f).NL();
             }
 
 #endregion
@@ -791,7 +791,7 @@ namespace PainterTool {
 
             protected override void Inspect()
             {
-                base.Inspect(); pegi.Nl();
+                base.Inspect(); pegi.NL();
 
                 var allCstm = Painter.Data.customBlitModes;
 
@@ -800,7 +800,7 @@ namespace PainterTool {
 
                 var cfg = CustomCfg;
 
-                if (pegi.Edit(ref cfg, 60).Nl() && cfg)
+                if (pegi.Edit(ref cfg, 60).NL() && cfg)
                 {
                     if (allCstm.Contains(cfg))
                         Painter.Data.selectedCustomBlitMode = allCstm.IndexOf(cfg);
@@ -815,7 +815,7 @@ namespace PainterTool {
 
                 if (CustomCfg)
                 {
-                    if (CustomCfg.name.PL().IsFoldout(ref _showConfig).Nl())
+                    if (CustomCfg.name.PL().IsFoldout(ref _showConfig).NL())
                     {
                         CustomCfg.Nested_Inspect();
                     }
@@ -824,7 +824,7 @@ namespace PainterTool {
                 {
                     ("Create a BlitModeCustom Scriptable Object and put your custom blit shader into it. " +
                      " Right mouse button in the Project view and select Create->Playtime Painter-> Blit Mode Custom ").PL().Write_Hint();
-                    pegi.Nl();
+                    pegi.NL();
                 }
 
                 if (!IsBlitReady) return;
@@ -837,13 +837,13 @@ namespace PainterTool {
 
                 if (!rt) return;
                 
-                if ("Grahics BLIT".PL().Click().Nl())
+                if ("Grahics BLIT".PL().Click().NL())
                     RenderTextureBuffersManager.Blit(
                         @from: CustomCfg.sourceTexture ? CustomCfg.sourceTexture : rt,
                         to: rt,
                         shader: CustomCfg.shader);
 
-                if ("Painter Camera Render".PL().Click().Nl())
+                if ("Painter Camera Render".PL().Click().NL())
                     Painter.Camera.Render(
                         @from: CustomCfg.sourceTexture ? CustomCfg.sourceTexture : rt,
                         to: rt,

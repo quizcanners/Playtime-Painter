@@ -362,7 +362,7 @@ namespace PainterTool {
 #if UNITY_EDITOR
                             if (tex.IsColorTexture())
                             {
-                                pegi.Nl();
+                                pegi.NL();
                                 var imp = tex.GetTextureImporter_Editor();
 
                                 if ((imp != null) && "FIX texture".PL().Click() && (imp.WasWrongIsColor_Editor(false)))
@@ -371,7 +371,7 @@ namespace PainterTool {
 #endif
 
 
-                            pegi.Nl();
+                            pegi.NL();
                         }
                         else
                             "Volume has no texture".PL().WriteWarning();
@@ -379,7 +379,7 @@ namespace PainterTool {
                         var id = p.TexMeta;
 
                         var cpuBlit = id.TargetIsTexture2D();
-                        pegi.Nl();
+                        pegi.NL();
 
                         br.showingSize = !_enableRayTracing || cpuBlit;
 
@@ -398,22 +398,22 @@ namespace PainterTool {
 
                             if ("Ray Trace Camera".PL().IsConditionally_Entered(
                                 canEnter: _enableRayTracing && Singleton.Get<Singleton_DepthProjectorCamera>()
-                                ).Nl_ifEntered())
+                                ).NL_ifEntered())
                             {
-                                "Min".ConstL().Edit(ref minFov, 60, maxFov - 1).Nl();
+                                "Min".ConstL().Edit(ref minFov, 60, maxFov - 1).NL();
 
-                                "Max".ConstL().Edit(ref maxFov, minFov + 1, 170).Nl();
+                                "Max".ConstL().Edit(ref maxFov, minFov + 1, 170).NL();
 
-                                rayTraceCameraConfiguration.Nested_Inspect().Nl();
+                                rayTraceCameraConfiguration.Nested_Inspect().NL();
                             }
 
                             if (smoothing > 0 || Brush.showAdvanced)
                             {
-                                pegi.Nl();
+                                pegi.NL();
                                 "Smoothing".ConstL().Edit(ref smoothing, 0, 1);
                                 pegi.FullWindow.DocumentationClickOpen("Best used in the end");
 
-                                pegi.Nl();
+                                pegi.NL();
                             }
 
                             if (!contex.IsAnyEntered && _enableRayTracing)
@@ -422,47 +422,47 @@ namespace PainterTool {
 
                                 if (!dp)
                                 {
-                                    if ("Create Projector Camera".PL().Click().Nl())
+                                    if ("Create Projector Camera".PL().Click().NL())
                                         Painter.GetOrCreateProjectorCamera();
                                 }
                                 else if (dp.pauseAutoUpdates)
                                 {
-                                    pegi.Nl();
-                                    "Light Projectors paused".PL().ToggleIcon(ref dp.pauseAutoUpdates).Nl();
+                                    pegi.NL();
+                                    "Light Projectors paused".PL().ToggleIcon(ref dp.pauseAutoUpdates).NL();
                                 }
 
-                                pegi.Nl();
+                                pegi.NL();
 
                             }
                         }
 
                         if (!cpuBlit)
                         {
-                            pegi.Nl();
+                            pegi.NL();
 
                             if (!br.GetBrushType(TexTarget.RenderTexture).IsAWorldSpaceBrush)
                             {
                                 "Only World space brush can edit volumes".PL().Write_Hint();
-                                pegi.Nl();
+                                pegi.NL();
                                 if ("Change to Sphere brush".PL().Click())
                                     br.SetBrushType(TexTarget.RenderTexture, BrushTypes.Sphere.Inst);
                             }
                         }
 
-                        pegi.Nl();
+                        pegi.NL();
 
 
                         if (!contex.IsAnyEntered && Painter.Data.showVolumeDetailsInPainter &&
                             (volTex.name + " " + VolumeEditingExtensions.VolumeSize(id.Texture2D, volTex.hSlices)).PL()
-                            .IsFoldout(ref _exploreVolumeData).Nl())
+                            .IsFoldout(ref _exploreVolumeData).NL())
                             volTex.Nested_Inspect();
 
                         if (!cpuBlit)
                             MsgPainter.Sharpness.GetText().PL(MsgPainter.Sharpness.GetDescription(), 70)
-                                .Edit(ref br.hardness, 1f, 5f).Nl();
+                                .Edit(ref br.hardness, 1f, 5f).NL();
 
                         var tmpSpeed = br._dFlow.Value;
-                        if (MsgPainter.Flow.GetText().PL(40).Edit(ref tmpSpeed, 0.01f, 4.5f).Nl())
+                        if (MsgPainter.Flow.GetText().PL(40).Edit(ref tmpSpeed, 0.01f, 4.5f).NL())
                             br._dFlow.Value = tmpSpeed;
 
                         if (br.showingSize)
@@ -477,7 +477,7 @@ namespace PainterTool {
 
                         }
 
-                        pegi.Nl();
+                        pegi.NL();
                     }
                 }
 
@@ -594,7 +594,7 @@ namespace PainterTool {
 
             public override void Inspect()
             {
-                "Volume Texture:".PL().Edit(ref volumeTexture).Nl();
+                "Volume Texture:".PL().Edit(ref volumeTexture).NL();
             }
 
 

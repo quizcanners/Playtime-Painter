@@ -275,7 +275,7 @@ namespace PainterTool {
             BlitModes.Base blitMode = GetBlitMode(target);
             BrushTypes.Base brushType = GetBrushType(target);
 
-            pegi.Nl();
+            pegi.NL();
 
             MsgPainter.BlitMode.Write("How final color will be calculated", width: 60);
 
@@ -286,7 +286,7 @@ namespace PainterTool {
                 pegi.FullWindow.DocumentationClickOpen(blitMode.ToolTip, toolTip: "About {0} mode".F(blitMode.ToString()));
 
             if (showAdvanced)
-                pegi.Nl();
+                pegi.NL();
 
             pegi.Toggle(ref showAdvanced, Icon.FoldedOut, Icon.Create, "Brush Options", 25);
 
@@ -294,7 +294,7 @@ namespace PainterTool {
                 "Advanced options: (if any)".PL().Write();
             
 
-            pegi.Nl();
+            pegi.NL();
 
             if (target == TexTarget.RenderTexture)  {
                
@@ -306,12 +306,12 @@ namespace PainterTool {
 
                 if (!brushType.ShowInInspectorDropdown())
                 {
-                    pegi.Nl();
+                    pegi.NL();
                     "Selected brush type is not supported in context of this Painter".PL().WriteWarning();
                     
                 }
 
-                pegi.Nl();
+                pegi.NL();
 
             }
             
@@ -322,7 +322,7 @@ namespace PainterTool {
                 foreach (var pl in p.Modules)
                 {
                     pl.BrushConfigPEGI();
-                    pegi.Nl();
+                    pegi.NL();
                 }
 
 
@@ -331,12 +331,12 @@ namespace PainterTool {
                     {
                         pegi.Nested_Inspect(()=> mod.BrushConfigPEGI(p), null);
                        
-                        pegi.Nl();
+                        pegi.NL();
                     }
               }
 
           
-            brushType.Nested_Inspect().Nl();
+            brushType.Nested_Inspect().NL();
 
           
 
@@ -344,12 +344,12 @@ namespace PainterTool {
 
                 if (blitMode.UsingSourceTexture) {
 
-                    "Texture Color".ConstL().Edit_Enum(ref srcColorUsage).Nl();
+                    "Texture Color".ConstL().Edit_Enum(ref srcColorUsage).NL();
 
                     if (InspectAdvanced) {
-                        "Clamp".PL().ToggleIcon(ref clampSourceTexture).Nl();
+                        "Clamp".PL().ToggleIcon(ref clampSourceTexture).NL();
                         "Multiply by Alpha".PL().ToggleIcon(ref ignoreSrcTextureTransparency);
-                        pegi.FullWindow.DocumentationClickOpen("Ignore transparency of the source texture. To only paint parts of the texture which are visible").Nl();
+                        pegi.FullWindow.DocumentationClickOpen("Ignore transparency of the source texture. To only paint parts of the texture which are visible").NL();
                     }
                 }
                 
@@ -369,21 +369,21 @@ namespace PainterTool {
 
                     }
 
-                    MsgPainter.AlphaBufferBlit.DocumentationClick().Nl();
+                    MsgPainter.AlphaBufferBlit.DocumentationClick().NL();
 
-                    pegi.Nl();
+                    pegi.NL();
                 }
             }
 
           
             if (blitMode.ShowInInspectorDropdown())
             {
-                blitMode.InspectWithModule(target); pegi.Nl();
+                blitMode.InspectWithModule(target); pegi.NL();
                 showingSize = true;
             } else 
             {
-                pegi.Nl();
-                "Blit Mode {0} is not Supported for {1} painting".F(blitMode.ToString(), target).PL().WriteWarning().Nl();
+                pegi.NL();
+                "Blit Mode {0} is not Supported for {1} painting".F(blitMode.ToString(), target).PL().WriteWarning().NL();
             }
           
             _inspectedBrush = null;
@@ -420,9 +420,9 @@ namespace PainterTool {
 
             if (!p) 
             {
-                Targets_PEGI(); pegi.Nl();
-                Mode_Type_PEGI(); pegi.Nl();
-                ColorSliders(); pegi.Nl();
+                Targets_PEGI(); pegi.NL();
+                Mode_Type_PEGI(); pegi.NL();
+                ColorSliders(); pegi.NL();
                 return;
             }
             
@@ -463,11 +463,11 @@ namespace PainterTool {
                    
             }
 
-            pegi.Nl();
+            pegi.NL();
 
             if (showBrushDynamics) {
-                if ("Brush Dynamic".ConstL().SelectType( ref brushDynamic).Nl())
-                    brushDynamic?.Nested_Inspect().Nl();
+                if ("Brush Dynamic".ConstL().SelectType( ref brushDynamic).NL())
+                    brushDynamic?.Nested_Inspect().NL();
             }
             else if (brushDynamic.GetType() != typeof(BrushDynamic.None))
                     brushDynamic = (BrushDynamic.None)Activator.CreateInstance(typeof(BrushDynamic.None));
@@ -480,7 +480,7 @@ namespace PainterTool {
         {
             pegi.Draw(chan.GetIcon());
             float val = chan.GetValueFrom(col);
-            if (pegi.Edit(ref val, 0, 1).Nl())
+            if (pegi.Edit(ref val, 0, 1).NL())
             {
                 chan.SetValueOn(ref col, val);
                 return;
@@ -498,7 +498,7 @@ namespace PainterTool {
                 pegi.Draw(icon, alphaBlend: false);
             }
 
-            icon = channel.GetIcon();
+            icon = channel.GetIcon().texture;
 
             var label = inspectedMask.ToText();
             var channelEnabled = mask.HasFlag(inspectedMask);
@@ -513,7 +513,7 @@ namespace PainterTool {
                     if (!tag.IsNullOrEmpty()) {
 
                         if (channelEnabled)
-                            (tag + ":").PL().Nl();
+                            (tag + ":").NL();
                         else
                             label = tag + " ";
                     }
@@ -528,7 +528,7 @@ namespace PainterTool {
             if (slider && channelEnabled) {
 
                 float val = channel.GetValueFrom(col);
-                if (pegi.Edit(ref val, 0, 1).Nl())
+                if (pegi.Edit(ref val, 0, 1).NL())
                     channel.SetValueOn(ref col, val);
             }
         }
@@ -541,15 +541,15 @@ namespace PainterTool {
                 return;
             }
 
-            pegi.Edit(ref Color).Nl();
+            pegi.Edit(ref Color).NL();
             
             if (Painter.Data && !Painter.Data.showColorSliders)
                 return;
 
-            ChannelSlider(ColorMask.R, ref Color);  pegi.Nl();
-            ChannelSlider(ColorMask.G, ref Color); pegi.Nl();
-            ChannelSlider(ColorMask.B, ref Color); pegi.Nl();
-            ChannelSlider(ColorMask.A, ref Color); pegi.Nl();
+            ChannelSlider(ColorMask.R, ref Color);  pegi.NL();
+            ChannelSlider(ColorMask.G, ref Color); pegi.NL();
+            ChannelSlider(ColorMask.B, ref Color); pegi.NL();
+            ChannelSlider(ColorMask.A, ref Color); pegi.NL();
         }
 
         /*
@@ -590,9 +590,9 @@ namespace PainterTool {
 
             if (id.TargetIsRenderTexture() && id.RenderTexture)
             {
-                if (r) ChannelSlider(ColorChanel.R, ref Color); pegi.Nl();
-                if (g) ChannelSlider(ColorChanel.G, ref Color); pegi.Nl();
-                if (b) ChannelSlider(ColorChanel.B, ref Color); pegi.Nl();
+                if (r) ChannelSlider(ColorChanel.R, ref Color); pegi.NL();
+                if (g) ChannelSlider(ColorChanel.G, ref Color); pegi.NL();
+                if (b) ChannelSlider(ColorChanel.B, ref Color); pegi.NL();
 
             }
             else
@@ -604,9 +604,9 @@ namespace PainterTool {
                         (srcColorUsage != SourceTextureColorUsage.Unchanged)
                         :slider;
 
-                    if (r) ChannelSlider(ColorMask.R, ref Color, slider: slider_copy); pegi.Nl();
-                    if (g) ChannelSlider(ColorMask.G, ref Color, slider: slider_copy); pegi.Nl();
-                    if (b) ChannelSlider(ColorMask.B, ref Color, slider: slider_copy); pegi.Nl();
+                    if (r) ChannelSlider(ColorMask.R, ref Color, slider: slider_copy); pegi.NL();
+                    if (g) ChannelSlider(ColorMask.G, ref Color, slider: slider_copy); pegi.NL();
+                    if (b) ChannelSlider(ColorMask.B, ref Color, slider: slider_copy); pegi.NL();
                 }
                     
                 var gotAlpha = painter.meshEditing || id == null || id.Texture2D.TextureHasAlpha();
@@ -615,7 +615,7 @@ namespace PainterTool {
                     if (!gotAlpha)
                         Icon.Warning.Draw("Texture as no alpha, clicking save will fix it");
 
-                    if (a) ChannelSlider(ColorMask.A, ref Color, slider: slider); pegi.Nl();
+                    if (a) ChannelSlider(ColorMask.A, ref Color, slider: slider); pegi.NL();
                 }
             }
             
@@ -624,7 +624,7 @@ namespace PainterTool {
 
                 var erase = Color.a < 0.5f;
 
-                "Erase".PL().ToggleIcon(ref erase).Nl();
+                "Erase".PL().ToggleIcon(ref erase).NL();
 
                 Color.a = erase ? 0 : 1;
 

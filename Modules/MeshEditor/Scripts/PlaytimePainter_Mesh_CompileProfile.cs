@@ -60,7 +60,7 @@ namespace PainterTool.MeshEditing
             #if UNITY_EDITOR
             var path = Path.Combine(Painter.Data.meshesFolderName, FolderName);
             
-            if (Icon.Save.Click("Save To:" + path, 25).Nl()) {
+            if (Icon.Save.Click("Save To:" + path, 25).NL()) {
                 this.SaveToAssets(path, name);
                 QcUnity.RefreshAssetDatabase();
                 pegi.GameView.ShowNotification(name + " Saved to " + path);
@@ -69,7 +69,7 @@ namespace PainterTool.MeshEditing
 
             foreach (var s in dtaLnks)
             {
-                s.Nested_Inspect().Nl();
+                s.Nested_Inspect().NL();
             }
         }
        
@@ -342,7 +342,7 @@ namespace PainterTool.MeshEditing
                         break;
                     }
 
-            pegi.Select_Deprecated(ref selected, nms).Nl();
+            pegi.Select_Deprecated(ref selected, nms).NL();
 
             if (selected >= tps.Count)
                 sameSizeDataIndex = -1;
@@ -363,12 +363,12 @@ namespace PainterTool.MeshEditing
                     for (var j = 0; j < typeFields.Length; j++)
                         typeFields[j] = v.DataSource.GetFieldName(j);
 
-                    changed |= pegi.Select_Deprecated(ref v.dstIndex, typeFields).Nl();
+                    changed |= pegi.Select_Deprecated(ref v.dstIndex, typeFields).NL();
 
                     typeFields.ClampIndexToCount(ref v.dstIndex);
                 }
             }
-            "**************************************************".PL().Nl();
+            "**************************************************".NL();
 
         }
 

@@ -601,7 +601,7 @@ namespace PainterTool.MeshEditing {
 
                         for (var v = 0; v < vCnt; v++)
                         {
-                            var bf = edMesh.uvsByFinalIndex[v].meshPoint.shapes[s][f];
+                            var bf = edMesh.uvsByFinalIndex.GetOrCreate(v).meshPoint.shapes[s][f];
 
                             pos[v] = bf.deltaPosition;
                             nrm[v] = bf.deltaNormal;

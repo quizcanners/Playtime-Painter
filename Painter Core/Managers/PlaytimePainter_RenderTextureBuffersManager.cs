@@ -394,7 +394,7 @@ namespace PainterTool
         {
             "Size of Depth buffers".PL().Edit(ref sizeOfDepthBuffers);
 
-            if (depthTarget && depthTarget.width!=sizeOfDepthBuffers && Icon.Done.Click("Recreate Depth Texture").Nl())
+            if (depthTarget && depthTarget.width!=sizeOfDepthBuffers && Icon.Done.Click("Recreate Depth Texture").NL())
             {
                 DestroyDepthBuffers();
                 UpdateDepthTarget();
@@ -539,76 +539,76 @@ namespace PainterTool
             {
                 var changed = pegi.ChangeTrackStart();
 
-                if ("Refresh Buffers".PL().Click().Nl())
+                if ("Refresh Buffers".PL().Click().NL())
                     RefreshPaintingBuffers();
 
-                if ("Panting Buffers".PL().IsEntered().Nl())
+                if ("Panting Buffers".PL().IsEntered().NL())
                 {
 
-                    "ARGBfloat supported: {0}".F(GetTextureFormat()).PL().Nl();
+                    "ARGBfloat supported: {0}".F(GetTextureFormat()).NL();
 
                     if (GotPaintingBuffers && Icon.Delete.Click())
                         DestroyPaintingBuffers();
 
-                    if ("Buffer Size".PL("Size of Buffers used for GPU painting", 90).SelectPow2(ref renderBuffersSize, 64, 4096).Nl())
+                    if ("Buffer Size".PL("Size of Buffers used for GPU painting", 90).SelectPow2(ref renderBuffersSize, 64, 4096).NL())
                         RefreshPaintingBuffers();
 
                     if (GotPaintingBuffers)
                     {
                         pegi.Draw(bigRtPair[0], 200);
-                        pegi.Nl();
+                        pegi.NL();
                         pegi.Draw(bigRtPair[1], 200);
 
-                        pegi.Nl();
+                        pegi.NL();
                     }
 
-                    "Depth".PL().Edit(ref alphaBufferTexture).Nl();
+                    "Depth".PL().Edit(ref alphaBufferTexture).NL();
                 }
 
-                if ("Scaling Buffers".PL().IsEntered().Nl())
+                if ("Scaling Buffers".PL().IsEntered().NL())
                 {
-                    if (Icon.Delete.Click().Nl())
+                    if (Icon.Delete.Click().NL())
                         DestroyScalingBuffers();
 
-                    if ("Use RGBAFloat for scaling".PL().ToggleIcon(ref Data.useFloatForScalingBuffers).Nl())
+                    if ("Use RGBAFloat for scaling".PL().ToggleIcon(ref Data.useFloatForScalingBuffers).NL())
                         DestroyScalingBuffers();
 
                     for (int i = 0; i < squareBuffersCount; i++)
                     {
 
                         if (!_squareBuffers[i])
-                            "No Buffer for {0}*{0}".F(Mathf.Pow(2, i)).PL().Nl();
+                            "No Buffer for {0}*{0}".F(Mathf.Pow(2, i)).NL();
                         else
                         {
 
-                            pegi.Edit(ref _squareBuffers[i]).Nl();
+                            pegi.Edit(ref _squareBuffers[i]).NL();
                             pegi.Draw(_squareBuffers[i], 250);
                         }
 
-                        pegi.Nl();
+                        pegi.NL();
                     }
                 }
 
-                if ("Depth Texture".PL().IsEntered().Nl())
+                if ("Depth Texture".PL().IsEntered().NL())
                 {
 
                     if (Icon.Delete.Click())
                         DestroyDepthBuffers();
 
-                    "For Camera".PL().Edit(ref depthTarget).Nl();
+                    "For Camera".PL().Edit(ref depthTarget).NL();
                     pegi.Draw(depthTarget, 250);
-                    pegi.Nl();
+                    pegi.NL();
 
-                    "Reusable for blits".PL().Edit(ref _depthTargetForUsers).Nl();
+                    "Reusable for blits".PL().Edit(ref _depthTargetForUsers).NL();
                     pegi.Draw(_depthTargetForUsers, 250);
                 }
 
-                if ("Render Textures with Depth buffer".PL().IsEntered().Nl())
+                if ("Render Textures with Depth buffer".PL().IsEntered().NL())
                 {
                     if (Icon.Delete.Click())
                         DestroyBuffersWithDepth();
 
-                    "Reusable".PL().Edit(ref renderTextureWithDepth).Nl();
+                    "Reusable".PL().Edit(ref renderTextureWithDepth).NL();
                     pegi.Draw(renderTextureWithDepth, 250);
                 }
 

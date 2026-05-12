@@ -41,9 +41,9 @@ namespace PainterTool.MeshEditing
         public int uv2DistributeCurrent;
 
         public List<uint> baseVertex = new();
-        public Countless<Color> groupColors = new();
+        public List<Color> groupColors = new();
         public List<string> shapes;
-        public readonly UnNullable<Countless<float>> blendWeights = new();
+        public readonly List<List<float>> blendWeights = new();
         public Matrix4x4[] bindPoses;
         public List<PainterMesh.MeshPoint> meshPoints = new();
         public void Remove(MeshPointIndex point) => meshPoints.RemoveAt(point.index);
@@ -142,10 +142,14 @@ namespace PainterTool.MeshEditing
 
                     shapes.Add(mesh.GetBlendShapeName(s));
 
-                    for (var f = 0; f < mesh.GetBlendShapeFrameCount(s); f++)
+                    var lst = new List<float>();
+                    blendWeights.Add(lst);
+
+                    var cnt = mesh.GetBlendShapeFrameCount(s);
+                    for (var f = 0; f < cnt; f++)
                     {
 
-                        blendWeights[s][f] = mesh.GetBlendShapeFrameWeight(s, f);
+                        lst.Add(mesh.GetBlendShapeFrameWeight(s, f));
 
                         var normals = new Vector3[vCnt];
                         var pos = new Vector3[vCnt];
@@ -197,15 +201,15 @@ namespace PainterTool.MeshEditing
 
                     float coef = 10000f / mesh.bounds.size.magnitude;
 
-                    UnNullableLists<PainterMesh.MeshPoint> distanceGroups = new();
+                    List<List<PainterMesh.MeshPoint>> distanceGroups = new();
 
                     for (var i = 0; i < vCnt; i++)
                     {
                         var p = meshPoints[i];
-                        distanceGroups[Mathf.FloorToInt(p.localPos.magnitude * coef)].Add(p);
+                        distanceGroups.GetOrCreate(Mathf.FloorToInt(p.localPos.magnitude * coef)).Add(p);
                     }
 
-                    var grps = distanceGroups.GetAllObjsNoOrder();
+                   // var grps = distanceGroups.GetAllObjsNoOrder();
 
                     //  Debug.Log("Got {0} groups".F(grps.Count));
 
@@ -217,7 +221,7 @@ namespace PainterTool.MeshEditing
                     else
                     {
 
-                        foreach (var groupList in grps)
+                        foreach (var groupList in distanceGroups)
                         {
                             var cnt = groupList.Count;
 
@@ -414,7 +418,7 @@ namespace PainterTool.MeshEditing
             .Add("sub", subMeshCount)
             .Add_IfTrue("wei", gotBoneWeights)
             .Add("bv", baseVertex)
-            .Add("gcls", groupColors.Encode())
+            .Add("gcls", groupColors)
             .Add("biP", bindPoses);
 
             if (uv2DistributeRow > 0)
@@ -460,7 +464,7 @@ namespace PainterTool.MeshEditing
                 case "sub": data.ToInt(ref subMeshCount); break;
                 case "wei": gotBoneWeights = data.ToBool(); break;
 
-                case "gcls": data.ToCountless(out groupColors); break;
+                case "gcls": data.ToList(out groupColors); break;
 
                 case "bv": data.ToList(out baseVertex); break;
                 case "biP": data.ToArray(out bindPoses); break;
@@ -498,7 +502,7 @@ namespace PainterTool.MeshEditing
         public readonly List<PainterMesh.MeshPoint> _draggedVertices = new();
         private readonly List<PainterMesh.MeshPoint> _sortVerticesClose = new();
         private readonly List<PainterMesh.MeshPoint> _sortVerticesFar = new();
-        public CountlessCfg<PainterMesh.Vertex> uvsByFinalIndex = new();
+        public Dictionary<int, PainterMesh.Vertex> uvsByFinalIndex = new();
 
         public PainterMesh.Vertex selectedUv;
 
@@ -1293,17 +1297,17 @@ namespace PainterTool.MeshEditing
 
         void IPEGI.Inspect()
         {
-            if ("Run Debug".PL().Click().Nl())
+            if ("Run Debug".PL().Click().NL())
                 RunDebug();
 
-            "{0} points; Avg size {1}; {2} sub Meshes; {3} triangles".F(vertexCount, averageSize, subMeshCount, triangles.Count).PL().Nl();
+            "{0} points; Avg size {1}; {2} sub Meshes; {3} triangles".F(vertexCount, averageSize, subMeshCount, triangles.Count).NL();
 
             "Bone Weights".PL().Write(); (gotBoneWeights ? Icon.Done : Icon.Close).Draw(gotBoneWeights ? "Got Bone Weights" : " No Bone Weights");
 
             if (gotBoneWeights && Icon.Delete.Click("Don't Save Bone Weights"))
                 gotBoneWeights = false;
 
-            pegi.Nl();
+            pegi.NL();
 
             var gotBindPos = !bindPoses.IsNullOrEmpty();
 
@@ -1312,10 +1316,10 @@ namespace PainterTool.MeshEditing
             if (gotBindPos && Icon.Delete.Click("Remove Bind Positions"))
                 bindPoses = null;
 
-            pegi.Nl();
+            pegi.NL();
 
             if (!shapes.IsNullOrEmpty())
-                "Shapes".PL().Edit_List(shapes).Nl();
+                "Shapes".PL().Edit_List(shapes).NL();
         }
         public static MeshData inspected;
 

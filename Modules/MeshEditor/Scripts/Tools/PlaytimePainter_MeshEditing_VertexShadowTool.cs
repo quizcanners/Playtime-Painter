@@ -40,14 +40,14 @@ namespace PainterTool.MeshEditing
         {
             var col = GlobalBrush.Color;
             var msk = GlobalBrush.mask;
-            if ("Paint All".PL().Click().Nl())
+            if ("Paint All".PL().Click().NL())
             {
                 foreach (var v in EditedMesh.meshPoints)
                     msk.SetValuesOn(ref v.shadowBake, col);
                 EditedMesh.Dirty = true;
             }
             GlobalBrush.ColorSliders();
-            pegi.Nl();
+            pegi.NL();
 
             /*var mat = InspectedPainter.Material;
 

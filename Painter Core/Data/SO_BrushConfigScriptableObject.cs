@@ -17,7 +17,7 @@ namespace PainterTool
         void IPEGI.Inspect()
         {
             pegi.CopyPaste.InspectOptionsFor(ref brush);
-            pegi.Nl();
+            pegi.NL();
             brush.Nested_Inspect();
         }
     }

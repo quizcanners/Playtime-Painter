@@ -157,28 +157,28 @@ namespace PainterTool
                     if (brush.useMask)
                     {
 
-                        pegi.SelectOrAdd(ref brush.selectedSourceMask, ref Painter.Data.masks).Nl();
+                        pegi.SelectOrAdd(ref brush.selectedSourceMask, ref Painter.Data.masks).NL();
 
                         if (adv)
                             "Mask greyscale".PL("Otherwise will use alpha").ToggleIcon(ref brush.maskFromGreyscale)
-                                .Nl();
+                                .NL();
 
                         if (brush.flipMaskAlpha || adv)
-                            "Flip Mask ".PL("Alpha = 1-Alpha").ToggleIcon(ref brush.flipMaskAlpha).Nl();
+                            "Flip Mask ".PL("Alpha = 1-Alpha").ToggleIcon(ref brush.flipMaskAlpha).NL();
 
                         if (!brush.randomMaskOffset && adv)
-                            "Mask Offset ".PL().Edit_01(ref brush.maskOffset).Nl();
+                            "Mask Offset ".PL().Edit_01(ref brush.maskOffset).NL();
 
                         if (brush.randomMaskOffset || adv)
-                            "Random Mask Offset".PL().ToggleIcon(ref brush.randomMaskOffset).Nl();
+                            "Random Mask Offset".PL().ToggleIcon(ref brush.randomMaskOffset).NL();
 
                         if (adv)
-                            if ("Mask Tiling: ".ConstL().Edit(ref brush.maskTiling, 1, 8).Nl())
+                            if ("Mask Tiling: ".ConstL().Edit(ref brush.maskTiling, 1, 8).NL())
                                 brush.maskTiling = Mathf.Clamp(brush.maskTiling, 0.1f, 64);
                     }
                 }
 
-                pegi.Nl();
+                pegi.NL();
 
             }
 
@@ -591,18 +591,18 @@ namespace PainterTool
                     pegi.FullWindow.WarningDocumentationClickOpen("Select a valid decal. You can add some in Config -> Lists.","No Decal selected");
                 }
 
-                pegi.Nl();
+                pegi.NL();
                 
                 "Continuous".PL("Will keep adding decal every frame while the mouse is down", 80).Toggle(
                     ref InspectedBrush.decalContentious);
 
                 pegi.FullWindow.DocumentationClickOpen("Continious Decal will keep painting every frame while mouse button is held", "Countinious Decal");
 
-                pegi.Nl();
+                pegi.NL();
 
                 "Rotation".PL("Rotation method", 60).Write();
 
-                pegi.Edit_Enum(ref InspectedBrush.rotationMethod).Nl();
+                pegi.Edit_Enum(ref InspectedBrush.rotationMethod).NL();
 
                 switch (InspectedBrush.rotationMethod)
                 {
@@ -616,7 +616,7 @@ namespace PainterTool
                         break;
                 }
 
-                pegi.Nl();
+                pegi.NL();
                 if (!InspectedBrush.mask.HasFlag(ColorMask.A))
                     "! Alpha chanel is disabled. Decals may not render properly".PL().Write_Hint();
 
@@ -651,11 +651,11 @@ namespace PainterTool
 
             void IPEGI.Inspect()
             {
-                this.inspect_Name().Nl();
+                this.inspect_Name().NL();
 
-                "Brush Type".ConstL().Edit_Enum(ref type).Nl();
-                "Height Map".PL().Edit(ref heightMap).Nl();
-                "Overlay".PL().Edit(ref overlay).Nl();
+                "Brush Type".ConstL().Edit_Enum(ref type).NL();
+                "Height Map".PL().Edit(ref heightMap).NL();
+                "Overlay".PL().Edit(ref overlay).NL();
             }
 
             public override string ToString() => "{0} ({1})".F(decalName, type);
@@ -927,22 +927,22 @@ namespace PainterTool
                 {
                     (Painter.Data.useGridForBrush
                         ? ("Grid: Z, X - change plane  |  Ctrl+LMB - reposition GRID")
-                        : "Paint On Grid").PL().ToggleIcon(ref Painter.Data.useGridForBrush).Nl();
+                        : "Paint On Grid").PL().ToggleIcon(ref Painter.Data.useGridForBrush).NL();
 
                     pegi.Line();
-                    pegi.Nl();
+                    pegi.NL();
                 }
 
                 if (!br.useAlphaBuffer && (br.worldSpaceBrushPixelJitter || InspectAdvanced))
                 {
                     "One Pixel Jitter".PL().ToggleIcon(ref br.worldSpaceBrushPixelJitter);
                     pegi.FullWindow.DocumentationClickOpen("Will provide a single pixel jitter which can help fix seams not being painted properly", "Why use one pixel jitter?");
-                    pegi.Nl();
+                    pegi.NL();
                 }
 
                 base.Inspect();
 
-                pegi.Nl();
+                pegi.NL();
             }
 
             #endregion

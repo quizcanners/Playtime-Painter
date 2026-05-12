@@ -53,7 +53,7 @@ namespace PainterTool
             var cfg = Painter.Data;
 
             var mg = Painter.MeshManager;
-            mg.UndoRedoInspect(); pegi.Nl();
+            mg.UndoRedoInspect(); pegi.NL();
 
             var sharedMesh = SharedMesh;
 
@@ -61,7 +61,7 @@ namespace PainterTool
             {
                 if (this != MeshPainting.target)
                     if (SavedEditableMesh.IsEmpty == false)
-                        "Component has saved mesh data.".PL().Nl();
+                        "Component has saved mesh data.".NL();
 
                 "Warning, this will change (or mess up) your model.".PL().WriteOneTimeHint("MessUpMesh");
 
@@ -80,19 +80,19 @@ namespace PainterTool
                             "Playtime Changes will be reverted once you try to edit the mesh again.".PL()
                                 .WriteWarning();
 
-                        pegi.Nl();
+                        pegi.NL();
 
-                        "Mesh has {0} vertices".F(sharedMesh.vertexCount).PL().Nl();
+                        "Mesh has {0} vertices".F(sharedMesh.vertexCount).NL();
 
-                        pegi.Nl();
+                        pegi.NL();
 
 #if UNITY_EDITOR
-                        if ("Generate UV2".PL().Click().Nl())
+                        if ("Generate UV2".PL().Click().NL())
                             if (Unwrapping.GenerateSecondaryUVSet(sharedMesh) == false)
                                 Debug.LogError("UV2 generation failed");
 #endif
 
-                        pegi.Nl();
+                        pegi.NL();
 
                         const string confirmTag = "pp_EditThisMesh";
 
@@ -111,7 +111,7 @@ namespace PainterTool
 
                         if (SharedMesh && SharedMesh.vertexCount == 0)
                         {
-                            pegi.Nl();
+                            pegi.NL();
                             "Shared Mesh has no vertices, you may want to create a new mesh".PL()
                                 .Write_Hint();
                         }
@@ -121,7 +121,7 @@ namespace PainterTool
                                 mg.EditMesh(this, true);
 
                             if ("Edit this".PL("Are you sure you want to edit the original one instead of editing a copy(safer)? " +
-                                    "Playtime Painter's Undo functionality can be limited.").ClickConfirm(confirmTag).Nl())
+                                    "Playtime Painter's Undo functionality can be limited.").ClickConfirm(confirmTag).NL())
                                 mg.EditMesh(this, false);
                         }
                     }
@@ -129,9 +129,9 @@ namespace PainterTool
             }
             else
             {
-                pegi.Edit_IfNull(ref meshFilter, gameObject).Nl();
+                pegi.Edit_IfNull(ref meshFilter, gameObject).NL();
 
-                pegi.Edit_IfNull(ref meshRenderer, gameObject).Nl();
+                pegi.Edit_IfNull(ref meshRenderer, gameObject).NL();
 
                 if (!sharedMesh && "Create Mesh".PL().Click())
                     Mesh = new Mesh();
@@ -145,7 +145,7 @@ namespace PainterTool
                     if (!constet.IsAnyEntered)
                     {
                         Painter.MeshManager.Nested_Inspect();
-                        pegi.Nl();
+                        pegi.NL();
                     }
 
                     pegi.Space();
@@ -173,7 +173,7 @@ namespace PainterTool
                         else
                         {
 
-                            pegi.Nl();
+                            pegi.NL();
                             var mpf = MeshProfile;
                             if (mpf == null)
                                 "There are no Mesh packaging profiles in the PainterDataObject".PL()
@@ -183,10 +183,10 @@ namespace PainterTool
                                 if (!mpf.name.Equals(selectedMeshProfile))
                                     "Mesh profile not found, using default one".PL().WriteWarning();
 
-                                pegi.Nl();
+                                pegi.NL();
 
 
-                                if (mpf.Nested_Inspect().Nl())
+                                if (mpf.Nested_Inspect().NL())
                                 {
                                     selectedMeshProfile = mpf.name;
                                     MeshEditorManager.editedMesh.Dirty = true;
@@ -214,7 +214,7 @@ namespace PainterTool
                         if (Icon.Refresh.Click("Refresh Mesh Packaging Solutions"))
                             Painter.Data.ResetMeshPackagingProfiles();
 
-                        pegi.Nl();
+                        pegi.NL();
                     }
 
                     Painter.MeshManager.MeshOptionsInspect(context);
@@ -222,7 +222,7 @@ namespace PainterTool
             }
             
 
-            pegi.Nl();
+            pegi.NL();
         }
 
         [SerializeField] private pegi.EnterExitContext context = new();
@@ -246,9 +246,9 @@ namespace PainterTool
                 {
                     if (!s_showTextureOptions)
                     {
-                        pegi.Nl();
-                        "Processing Texture".PL().Nl();
-                        texMeta.ProcessEnumerator.InspectInList_Nested().Nl();
+                        pegi.NL();
+                        "Processing Texture".NL();
+                        texMeta.ProcessEnumerator.InspectInList_Nested().NL();
                     }
                 }
                 else
@@ -261,7 +261,7 @@ namespace PainterTool
                    
                     texMeta.Undo_redo_PEGI();
 
-                    pegi.Nl();
+                    pegi.NL();
 
                     var cpu = texMeta.TargetIsTexture2D();
 
@@ -270,7 +270,7 @@ namespace PainterTool
                     {
                         "Projected UV Shader detected. Painting may not work properly".PL().WriteWarning();
 
-                        if ("Undo".PL().Click().Nl())
+                        if ("Undo".PL().Click().NL())
                             mat.DisableKeyword(PainterShaderVariables.UV_PROJECTED);
                     }
 
@@ -281,7 +281,7 @@ namespace PainterTool
                     if (!s_showTextureOptions)
                     {
 
-                        pegi.Nl();
+                        pegi.NL();
 
                         if (skinnedMeshRenderer)
                         {
@@ -295,7 +295,7 @@ namespace PainterTool
                                      toolTip: "Why Update Collider from skinned mesh?");
 
 
-                            pegi.Nl();
+                            pegi.NL();
                         }
 
                         var blocker = GetPaintingBlocker();
@@ -333,10 +333,10 @@ namespace PainterTool
 
                             }
 
-                            pegi.Nl();
+                            pegi.NL();
 
                             GlobalBrush.ColorSliders();
-                            pegi.Nl();
+                            pegi.NL();
 
                             if (cfg.showColorSchemes)
                             {
@@ -347,7 +347,7 @@ namespace PainterTool
 
                                 if (cfg.showColorSchemes)
                                     "Scheme".ConstL().Select_Index(ref cfg.selectedColorScheme, cfg.colorSchemes)
-                                        .Nl();
+                                        .NL();
 
                             }
                         }
@@ -363,7 +363,7 @@ namespace PainterTool
 
                 if (!painterNotUiOrPlaying)
                 {
-                    pegi.Nl();
+                    pegi.NL();
                     "UI Element editing only works in Game View during Play.".PL().WriteWarning();
                 }
             }
@@ -380,7 +380,7 @@ namespace PainterTool
             {
                 #region Material Clonning Options
 
-                pegi.Nl();
+                pegi.NL();
 
                 var mats = Materials;
                 if (!mats.IsNullOrEmpty())
@@ -404,12 +404,12 @@ namespace PainterTool
                 if (pegi.Edit(ref mater))
                     Material = mater;
 
-                if (pegi.Click(Painter.Data.UiIcons.NewMaterial, "Instantiate Material").Nl())
+                if (pegi.Click(Painter.Data.UiIcons.NewMaterial, "Instantiate Material").NL())
                     InstantiateMaterial(true);
 
-                pegi.Nl();
+                pegi.NL();
                 pegi.Space();
-                pegi.Nl();
+                pegi.NL();
 
                 #endregion
 
@@ -427,12 +427,12 @@ namespace PainterTool
                         pegi.GameView.ShowNotification("Loading for {0}".F(GetMaterialTextureProperty()));
                     }
 
-                    pegi.Nl();
+                    pegi.NL();
                     if (loadingOrder.Count > 0)
                         "Loading {0} texture{1}".F(loadingOrder.Count, loadingOrder.Count > 1 ? "s" : "").PL()
-                            .Nl();
+                            .NL();
 
-                    pegi.Nl();
+                    pegi.NL();
                 }
 
 
@@ -485,10 +485,10 @@ namespace PainterTool
                              (texMeta != null && pegi.ClickConfirm(Painter.Data.UiIcons.NewTexture, newTexConfirmTag, texMeta, "Replace " + param + " with new Texture2D " + texScale + "*" + texScale)))
                            
                         {
-                            pegi.Nl();
+                            pegi.NL();
                           CreateTexture2D(texScale, _nameHolder, cfg.newTextureIsColor);
                         }
-                        pegi.Nl();
+                        pegi.NL();
 
                         if (!pegi.ConfirmationDialogue.IsRequestedFor(newTexConfirmTag))
                         {
@@ -505,7 +505,7 @@ namespace PainterTool
                                     && (texMeta == null || (recentTexs.Count > 1) ||
                                         (texMeta != recentTexs[0].Texture2D.GetImgDataIfExists()))
                                     && "Recent Textures".ConstL().Select(ref texMeta, recentTexs)
-                                        .Nl())
+                                        .NL())
                                     ChangeTexture(texMeta.ExclusiveTexture());
 
                             }
@@ -525,7 +525,7 @@ namespace PainterTool
                                     if ("Replace RendTex".PL("Replace " + param + " with Rend Tex size: " + texScale).Click())
                                         CreateRenderTexture(texScale, _nameHolder);
 
-                                    if ("Remove RendTex".PL().Click().Nl())
+                                    if ("Remove RendTex".PL().Click().NL())
                                     {
 
                                         if (texMeta.Texture2D)
@@ -544,24 +544,24 @@ namespace PainterTool
 
                     }
                     else
-                        Icon.Warning.Nl("No Texture property selected");
+                        Icon.Warning.NL("No Texture property selected");
 
-                    pegi.Nl();
+                    pegi.NL();
 
                     if (texMeta == null)
-                        "Name (New Texture):".PL("Name for new texture", 120).Edit( ref _nameHolder).Nl();
+                        "Name (New Texture):".PL("Name for new texture", 120).Edit( ref _nameHolder).NL();
 
                 
 
-                pegi.Nl();
+                pegi.NL();
 
                 if (!tex)
                     "No texture. Drag and drop or click on the plus icon to create New".PL().Write_Hint();
 
-                pegi.Nl();
+                pegi.NL();
 
                 pegi.Space();
-                pegi.Nl();
+                pegi.NL();
 
                 #endregion
 
@@ -569,13 +569,13 @@ namespace PainterTool
 
                 if (!TextureEditingBlocked)
                 {
-                    pegi.Nl();
+                    pegi.NL();
               
                         if (Application.isEditor)
                             "Unless saved, the texture will loose all changes when scene is offloaded or Unity Editor closed.".PL()
                                 .WriteOneTimeHint("_pp_hint_saveTex");
 
-                        pegi.Nl();
+                        pegi.NL();
 
                         texMeta = TexMeta;
 
@@ -631,18 +631,18 @@ namespace PainterTool
                                 Icon.Replace.Click("Will replace {0} with {1} ".F(orig, destPath)))
                                 RewriteOriginalTexture_Rename(texMeta.saveName);
 
-                            pegi.Nl();
+                            pegi.NL();
 
                         }
 #endif
                     
 
-                    pegi.Nl();
+                    pegi.NL();
                 }
 
-                pegi.Nl();
+                pegi.NL();
                 pegi.Space();
-                pegi.Nl();
+                pegi.NL();
 
                 #endregion
             }
@@ -660,7 +660,7 @@ namespace PainterTool
             var tex = GetTextureOnMaterial();
 
 
-            pegi.Nl();
+            pegi.NL();
             MsgPainter.TextureSettings.GetText().PL().IsFoldout(ref s_showTextureOptions);
 
             if (texMeta != null && !s_showTextureOptions)
@@ -693,7 +693,7 @@ namespace PainterTool
                 }
             }
 
-            pegi.Nl();
+            pegi.NL();
 
 
             if (s_showTextureOptions)
@@ -702,18 +702,18 @@ namespace PainterTool
 
                 using (context.StartContext())
                 {
-                    if ("Optional UI Elements".PL().IsEntered().Nl())
+                    if ("Optional UI Elements".PL().IsEntered().NL())
                     {
 
                         "Show Previous Textures (if any) ".PL("Will show textures previously used for this material property.")
-                            .ToggleIcon(  ref cfg.showRecentTextures).Nl();
+                            .ToggleIcon(  ref cfg.showRecentTextures).NL();
 
                         "Exclusive Render Textures".PL("Allow creation of simple Render Textures - the have limited editing capabilities.")
                             .ToggleIcon(
-                                ref cfg.allowExclusiveRenderTextures).Nl();
+                                ref cfg.allowExclusiveRenderTextures).NL();
 
                         "Color Sliders ".PL("Should the color slider be shown ").ToggleIcon(
-                            ref cfg.showColorSliders).Nl();
+                            ref cfg.showColorSliders).NL();
 
                         if (texMeta != null)
                         {
@@ -721,24 +721,24 @@ namespace PainterTool
                             foreach (var module in texMeta.Modules)
                             {
                                 module.ShowHideSectionInspect();
-                                pegi.Nl();
+                                pegi.NL();
                             }
 
                             if (texMeta.IsAVolumeTexture)
                                 "Show Volume Data in Painter".PL()
                                     .ToggleIcon(ref Painter.Data.showVolumeDetailsInPainter)
-                                    .Nl();
+                                    .NL();
 
                         }
 
                         "Brush Dynamics".PL("Will modify scale and other values based on movement.")
                             .ToggleIcon(
-                                ref GlobalBrush.showBrushDynamics).Nl();
+                                ref GlobalBrush.showBrushDynamics).NL();
 
-                        "URL field".PL("Option to load images by URL").ToggleIcon(ref cfg.showUrlField).Nl();
+                        "URL field".PL("Option to load images by URL").ToggleIcon(ref cfg.showUrlField).NL();
                     }
 
-                    if ("Color Schemes".PL().Toggle_Enter(ref cfg.showColorSchemes).Nl_ifNotEntered().Nl())
+                    if ("Color Schemes".PL().Toggle_Enter(ref cfg.showColorSchemes).NL_ifNotEntered().NL())
                     {
                         if (cfg.colorSchemes.Count == 0)
                             cfg.colorSchemes.Add(new ColorPicker { paletteName = "New Color Scheme" });
@@ -746,30 +746,30 @@ namespace PainterTool
                         pegi.Edit_List(cfg.colorSchemes, ref cfg.inspectedColorScheme);
                     }
 
-                    if ("New Texture ".PL().IsEntered().Nl())
+                    if ("New Texture ".PL().IsEntered().NL())
                     {
 
                         if (cfg.newTextureIsColor)
-                            "Clear Color".PL().Edit(ref cfg.newTextureClearColor).Nl();
+                            "Clear Color".PL().Edit(ref cfg.newTextureClearColor).NL();
                         else
-                            "Clear Value".PL().Edit(ref cfg.newTextureClearNonColorValue).Nl();
+                            "Clear Value".PL().Edit(ref cfg.newTextureClearNonColorValue).NL();
 
-                        "Color Texture".PL("Will the new texture be a Color Texture").ToggleIcon(ref cfg.newTextureIsColor).Nl();
+                        "Color Texture".PL("Will the new texture be a Color Texture").ToggleIcon(ref cfg.newTextureIsColor).NL();
 
                         "Size:".PL("Size of the new Texture", 40).Select_Index(
                             ref Painter.Data.selectedWidthIndex,
-                            SO_PainterDataAndConfig.NewTextureSizeOptions).Nl();
+                            SO_PainterDataAndConfig.NewTextureSizeOptions).NL();
 
                         "Click + next to texture field below to create texture using this parameters".PL()
                             .Write_Hint();
 
-                        pegi.Nl();
+                        pegi.NL();
 
                     }
 
-                    "Painter Modules (Debug)".PL().IsEntered().Nl().If_Entered(() => Modules.Nested_Inspect().Nl());
+                    "Painter Modules (Debug)".PL().IsEntered().NL().If_Entered(() => Modules.Nested_Inspect().NL());
 
-                    "Texture Meta".PL().Enter_Inspect(texMeta).Nl();
+                    "Texture Meta".PL().Enter_Inspect(texMeta).NL();
                 }
 
                 if (context.IsAnyEntered)
@@ -785,14 +785,14 @@ namespace PainterTool
                     var uiImage = uiGraphic as Image;
                     if (uiImage && !uiImage.sprite)
                     {
-                        pegi.Nl();
+                        pegi.NL();
                         "Sprite is null. Convert image to sprite and assign it".PL().WriteWarning();
-                        pegi.Nl();
+                        pegi.NL();
                     }
 
                     if (texMeta.updateTex2DafterStroke == false && texMeta.TargetIsRenderTexture())
                     {
-                        "Update Original Texture after every Stroke".PL().ToggleIcon(ref texMeta.updateTex2DafterStroke).Nl();
+                        "Update Original Texture after every Stroke".PL().ToggleIcon(ref texMeta.updateTex2DafterStroke).NL();
                     }
                 }
 
@@ -803,7 +803,7 @@ namespace PainterTool
                 {
                     "Preview Edited RGBA".PL().ToggleIcon(ref cfg.previewAlphaChanel);
 
-                    MsgPainter.previewRGBA.DocumentationClick().Nl();
+                    MsgPainter.previewRGBA.DocumentationClick().NL();
                 }
 
                 if (s_showTextureOptions)
@@ -812,14 +812,14 @@ namespace PainterTool
                     if (autoSelectMaterialByNumberOfPointedSubMesh || !mats.IsNullOrEmpty())
                     {
                         "Auto Select Material".PL("Material will be changed based on the subMesh you are painting on").ToggleIcon(ref autoSelectMaterialByNumberOfPointedSubMesh);
-                        MsgPainter.AutoSelectMaterial.DocumentationClick().Nl();
+                        MsgPainter.AutoSelectMaterial.DocumentationClick().NL();
                     }
                 }
 
                 if (s_showTextureOptions || invertRayCast)
                 {
                     if (!IsUiGraphicPainter)
-                        "Invert RayCast".PL("Will rayCast into the camera (for cases when editing from inside a sphere, mask for 360 video for example.)").ToggleIcon(ref invertRayCast).Nl();
+                        "Invert RayCast".PL("Will rayCast into the camera (for cases when editing from inside a sphere, mask for 360 video for example.)").ToggleIcon(ref invertRayCast).NL();
                     else
                         invertRayCast = false;
                 }
@@ -829,7 +829,7 @@ namespace PainterTool
                 if (texMeta[TextureCfgFlags.EnableUndoRedo] && texMeta.backupManually && "Backup for UNDO".PL().Click())
                     texMeta.OnStrokeMouseDown_CheckBackup();
 
-                if (texMeta.dontRedoMipMaps && Icon.Refresh.Click("Update Mipmaps now").Nl())
+                if (texMeta.dontRedoMipMaps && Icon.Refresh.Click("Update Mipmaps now").NL())
                     texMeta.SetAndApply();
             }
             
@@ -838,13 +838,13 @@ namespace PainterTool
 
         private void Inspect_Config() 
         {
-            pegi.Nl();
+            pegi.NL();
             if (Icon.Exit.Click() | "Preferences".PL().ClickLabel())
                 Painter.Data.showConfig = false;
             else
             {
-                pegi.Nl();
-                Painter.Camera.Nested_Inspect().Nl();
+                pegi.NL();
+                Painter.Camera.Nested_Inspect().NL();
             }
         }
 
@@ -924,7 +924,7 @@ namespace PainterTool
 
             if (QcUnity.IsPartOfAPrefab(gameObject))
             {
-                "Inspecting a prefab.".PL().Nl();
+                "Inspecting a prefab.".NL();
                 return false;
             }
 
@@ -1020,17 +1020,17 @@ namespace PainterTool
             {
                 if (meshCollider.convex)
                 {
-                    pegi.Nl();
+                    pegi.NL();
                     "Convex mesh collider detected. Texture-space brushes and some mesh tools will not work".PL().WriteWarning();
                     if ("Disable convex".PL().Click())
                         meshCollider.convex = false;
-                    pegi.Nl();
+                    pegi.NL();
                 } else if (!gameObject.isStatic && meshCollider.sharedMesh && meshFilter && meshFilter.sharedMesh != meshCollider.sharedMesh) 
                 {
-                    pegi.Nl();
+                    pegi.NL();
 
                     "Mesh Collider & Mesh Filter are using different meshes. If it is Convex painting may not work properly".PL().WriteWarning();
-                    if ("Replace Mesh on Mesh Collider".PL().Click().Nl())
+                    if ("Replace Mesh on Mesh Collider".PL().Click().NL())
                         meshCollider.sharedMesh = meshFilter.sharedMesh;
                 }
             }
@@ -1060,12 +1060,12 @@ namespace PainterTool
             {
                 if (!meshCollider.sharedMesh)
                 {
-                    pegi.Nl();
+                    pegi.NL();
                     "Mesh Collider has no mesh".PL().WriteWarning();
                     if (meshFilter && meshFilter.sharedMesh && "Assign".PL("Will assign {0}".F(meshFilter.sharedMesh)).Click())
                         meshCollider.sharedMesh = meshFilter.sharedMesh;
 
-                    pegi.Nl();
+                    pegi.NL();
                 }
                 else if (meshFilter && meshFilter.sharedMesh && meshFilter.sharedMesh != meshCollider.sharedMesh)
                 {
@@ -1099,12 +1099,12 @@ namespace PainterTool
                         else
                             Inspect_TexturePart();
 
-                        pegi.Nl();
+                        pegi.NL();
 
                         foreach (var p in CameraModuleBase.ComponentInspectionPlugins)
                         {
                             p.ComponentInspector();
-                            pegi.Nl();
+                            pegi.NL();
                         }
                     }
 
@@ -1114,10 +1114,10 @@ namespace PainterTool
                         Update_Brush_Parameters_For_Preview_Shader();
                     }
 
-                    pegi.Nl();
+                    pegi.NL();
                 }
             }
-            pegi.Nl();
+            pegi.NL();
         }
 
 #if UNITY_EDITOR

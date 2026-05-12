@@ -898,30 +898,30 @@ namespace PainterTool
             {
                 if (ProcessEnumerator != null)
                 {
-                    "Running Coroutine".PL().Nl();
+                    "Running Coroutine".NL();
                     _processEnumerator.InspectInList_Nested();
                     return;
                 }
 
-                if ("CPU blit options".PL().IsConditionally_Entered(this.TargetIsTexture2D()).Nl())
+                if ("CPU blit options".PL().IsConditionally_Entered(this.TargetIsTexture2D()).NL())
                 {
                     var tmp = this[TextureStateFlags.DisableContiniousLine];
-                    "Disable Continious Lines".PL("If you see unwanted lines appearing on the texture as you paint, enable this.").ToggleIcon(ref tmp).Nl().OnChanged(()=> this[TextureStateFlags.DisableContiniousLine] = tmp);
+                    "Disable Continious Lines".PL("If you see unwanted lines appearing on the texture as you paint, enable this.").ToggleIcon(ref tmp).NL().OnChanged(()=> this[TextureStateFlags.DisableContiniousLine] = tmp);
 
-                    "CPU blit repaint delay".PL("Delay for video memory update when painting to Texture2D", 140).Edit(ref repaintDelay, 0.01f, 0.5f).Nl();
+                    "CPU blit repaint delay".PL("Delay for video memory update when painting to Texture2D", 140).Edit(ref repaintDelay, 0.01f, 0.5f).NL();
 
                     "Don't update mipMaps".PL("May improve performance, but your changes may not disaplay if you are far from texture.").ToggleIcon(ref dontRedoMipMaps);
                 }
 
-                if ("GPU blit options".PL().IsEntered().Nl())
+                if ("GPU blit options".PL().IsEntered().NL())
                 {
-                    "Update Texture2D after every stroke".PL().ToggleIcon(ref updateTex2DafterStroke).Nl();
+                    "Update Texture2D after every stroke".PL().ToggleIcon(ref updateTex2DafterStroke).NL();
                 }
 
                 var newWidth = Painter.Data.SelectedWidthForNewTexture(); //PainterDataAndConfig.SizeIndexToSize(PainterCamera.Data.selectedWidthIndex);
                 var newHeight = Painter.Data.SelectedHeightForNewTexture();
 
-                if ("Texture Processors".PL().IsEntered().Nl())
+                if ("Texture Processors".PL().IsEntered().NL())
                 {
                     if (errorWhileReading)
                         "There was en error reading texture pixels, can't process it".PL().WriteWarning();
@@ -930,11 +930,11 @@ namespace PainterTool
                         using (processContext.StartContext())
                         {
 
-                            if ("Resize ({0}*{1}) => ({2}*{3})".F(Width, Height, newWidth, newHeight).PL().IsEntered().Nl_ifEntered())
+                            if ("Resize ({0}*{1}) => ({2}*{3})".F(Width, Height, newWidth, newHeight).PL().IsEntered().NL_ifEntered())
                             {
-                                "New Width".ConstL().Select(ref Painter.Data.selectedWidthIndex, SO_PainterDataAndConfig.NewTextureSizeOptions).Nl();
+                                "New Width".ConstL().Select(ref Painter.Data.selectedWidthIndex, SO_PainterDataAndConfig.NewTextureSizeOptions).NL();
 
-                                "New Height".ConstL().Select(ref Painter.Data.selectedHeightIndex, SO_PainterDataAndConfig.NewTextureSizeOptions).Nl();
+                                "New Height".ConstL().Select(ref Painter.Data.selectedHeightIndex, SO_PainterDataAndConfig.NewTextureSizeOptions).NL();
 
                                 if (newWidth != Width || newHeight != Height)
                                 {
@@ -963,24 +963,24 @@ namespace PainterTool
                                     }
 
                                 }
-                                pegi.Nl();
+                                pegi.NL();
                             }
 
                             if (processContext.IsAnyEntered == false)
                             {
 
-                                if ((newWidth != Width || newHeight != Height) && Icon.Size.Click("Resize").Nl())
+                                if ((newWidth != Width || newHeight != Height) && Icon.Size.Click("Resize").NL())
                                     Resize(newWidth, newHeight);
 
-                                pegi.Nl();
+                                pegi.NL();
                             }
 
                             if ("Clear ".PL().IsEntered(false))
                             {
 
-                                "Clear Color".ConstL().Edit(ref clearColor).Nl();
+                                "Clear Color".ConstL().Edit(ref clearColor).NL();
 
-                                if ("Clear Texture".PL().Click().Nl())
+                                if ("Clear Texture".PL().Click().NL())
                                 {
                                     FillWithColor(clearColor);
                                     //SetPixels(clearColor);
@@ -988,21 +988,21 @@ namespace PainterTool
                                 }
                             }
 
-                            if (processContext.IsAnyEntered == false && Icon.Refresh.Click("Apply color {0}".F(clearColor)).Nl())
+                            if (processContext.IsAnyEntered == false && Icon.Refresh.Click("Apply color {0}".F(clearColor)).NL())
                             {
                                 FillWithColor(clearColor);
                                 //SetPixels(clearColor);
                                 //SetApplyUpdateRenderTexture();
                             }
 
-                            if ("Color to Alpha".PL().IsEntered().Nl())
+                            if ("Color to Alpha".PL().IsEntered().NL())
                             {
 
-                                "Background Color".ConstL().Edit(ref clearColor).Nl();
+                                "Background Color".ConstL().Edit(ref clearColor).NL();
                                 if (Pixels != null)
                                 {
 
-                                    if ("Color to Alpha".PL("Will Convert Background Color with transparency").Click().Nl())
+                                    if ("Color to Alpha".PL("Will Convert Background Color with transparency").Click().NL())
                                     {
                                         bool wasRt = WasRenderTexture();
 
@@ -1015,7 +1015,7 @@ namespace PainterTool
                                             ReturnToRenderTexture();
                                     }
 
-                                    if ("Color from Alpha".PL("Will subtract background color from transparency").Click().Nl())
+                                    if ("Color from Alpha".PL("Will subtract background color from transparency").Click().NL())
                                     {
 
                                         bool wasRt = WasRenderTexture();
@@ -1038,7 +1038,7 @@ namespace PainterTool
                                 }
                             }
 
-                            if ("Signed Distance Filelds generator".PL().IsEntered().Nl())
+                            if ("Signed Distance Filelds generator".PL().IsEntered().NL())
                             {
 
                                 if (Texture2D.IsColorTexture())
@@ -1054,11 +1054,11 @@ namespace PainterTool
 #endif
                                 }
 
-                                "Will convert black and white color to black and white signed field".PL().Nl();
+                                "Will convert black and white color to black and white signed field".NL();
 
-                                "SDF Max Inside".PL().Edit(ref _sdfMaxInside).Nl();
-                                "SDF Max Outside".PL().Edit(ref _sdfMaxOutside).Nl();
-                                "SDF Post Process".PL().Edit(ref _sdfPostProcessDistance).Nl();
+                                "SDF Max Inside".PL().Edit(ref _sdfMaxInside).NL();
+                                "SDF Max Outside".PL().Edit(ref _sdfMaxOutside).NL();
+                                "SDF Post Process".PL().Edit(ref _sdfPostProcessDistance).NL();
 
                                 bool fromGs = "From Greyscale".PL().Click();
                                 bool fromAlpha = "From Transparency".PL().Click();
@@ -1083,11 +1083,11 @@ namespace PainterTool
                                             });
                                 }
 
-                                pegi.Nl();
+                                pegi.NL();
 
                             }
 
-                            if ("Curves".PL().IsEntered().Nl())
+                            if ("Curves".PL().IsEntered().NL())
                             {
                                 var crv = Painter.Camera.InspectAnimationCurve("Channel");
 
@@ -1121,27 +1121,27 @@ namespace PainterTool
                                 }
                             }
 
-                            if ("Save Textures In Game ".PL().IsEntered().Nl())
+                            if ("Save Textures In Game ".PL().IsEntered().NL())
                             {
 
                                 "This is intended to test playtime saving. The functions to do so are quite simple. You can find them inside ImageData.cs class.".PL()
                                     .Write_Hint();
 
-                                pegi.Nl();
+                                pegi.NL();
 
                                 "Save Name".ConstL().Edit(ref saveName);
 
-                                if (Icon.Folder.Click("Open Folder with textures").Nl())
+                                if (Icon.Folder.Click("Open Folder with textures").NL())
                                     QcFile.Explorer.OpenPersistentFolder(SavedImagesFolder);
 
-                                if ("Save Playtime".PL("Will save to {0}/{1}".F(Application.persistentDataPath, saveName)).Click().Nl())
+                                if ("Save Playtime".PL("Will save to {0}/{1}".F(Application.persistentDataPath, saveName)).Click().NL())
                                     SaveInPlayer();
 
                                 if (Painter.Data && Painter.Data.playtimeSavedTextures.Count > 0)
                                     "Playtime Saved Textures".PL().Edit_List(Painter.Data.playtimeSavedTextures, LoadTexturePegi);
                             }
 
-                            if ("Fade edges".PL().IsEntered().Nl())
+                            if ("Fade edges".PL().IsEntered().NL())
                             {
 
                                 ("This will cahange pixels on the edges of the texture. Useful when wrap mode " +
@@ -1155,7 +1155,7 @@ namespace PainterTool
                                     if (ti)
                                     {
                                         if (ti.wrapMode != TextureWrapMode.Clamp && "Change wrap mode from {0} to Clamp"
-                                                .F(ti.wrapMode).PL().Click().Nl())
+                                                .F(ti.wrapMode).PL().Click().NL())
                                         {
                                             ti.wrapMode = TextureWrapMode.Clamp;
                                             ti.SaveAndReimport();
@@ -1164,13 +1164,13 @@ namespace PainterTool
 #endif
 
                                     //AddEdgePixels(Color col)
-                                    if ("Set edges to transparent".PL().Click().Nl())
+                                    if ("Set edges to transparent".PL().Click().NL())
                                     {
                                         SetEdges(Color.clear, ColorMask.A);
                                         SetAndApply();
                                     }
 
-                                    if ("Set edges to Clear Black".PL().Click().Nl())
+                                    if ("Set edges to Clear Black".PL().Click().NL())
                                     {
                                         SetEdges(Color.clear);
                                         SetAndApply();
@@ -1184,7 +1184,7 @@ namespace PainterTool
                                         SetAndApply();
                                     }
 
-                                    pegi.Nl();
+                                    pegi.NL();
 
                                     if ("Add Edges".PL(toolTip: "This will resize the texture").ClickConfirm(confirmationTag: "addEdge"))
                                     {
@@ -1195,12 +1195,12 @@ namespace PainterTool
                                 }
                             }
 
-                            if ("Add Background".PL().IsEntered().Nl())
+                            if ("Add Background".PL().IsEntered().NL())
                             {
 
-                                "Background Color".ConstL().Edit(ref clearColor).Nl();
+                                "Background Color".ConstL().Edit(ref clearColor).NL();
 
-                                if ("Add Background".PL("Will Add Beckground color and make everything non transparent").Click().Nl())
+                                if ("Add Background".PL("Will Add Beckground color and make everything non transparent").Click().NL())
                                 {
 
                                     bool wasRt = WasRenderTexture();
@@ -1216,7 +1216,7 @@ namespace PainterTool
 
                             }
 
-                            if ("Offset".PL().IsEntered().Nl())
+                            if ("Offset".PL().IsEntered().NL())
                             {
 
                                 "X:".PL().Edit(ref _offsetByX);
@@ -1224,14 +1224,14 @@ namespace PainterTool
                                 if ((_offsetByX != Width / 2) && "{0}/{1}".F(Width / 2, Width).PL().Click())
                                     _offsetByX = Width / 2;
 
-                                pegi.Nl();
+                                pegi.NL();
 
                                 "Y:".PL().Edit(ref _offsetByY);
 
                                 if ((_offsetByY != Height / 2) && "{0}/{1}".F(Height / 2, Height).PL().Click())
                                     _offsetByY = Height / 2;
 
-                                pegi.Nl();
+                                pegi.NL();
 
                                 if (((_offsetByX % Width != 0) || (_offsetByY % Height != 0)) && "Apply Offset".PL().Click())
                                 {
@@ -1249,16 +1249,16 @@ namespace PainterTool
                 if (context.IsAnyEntered == false)
                 {
                     var undoRedo = this[TextureCfgFlags.EnableUndoRedo];
-                    lbl.ToggleIcon(ref undoRedo, hideTextWhenTrue: true).Nl().OnChanged(()=> this[TextureCfgFlags.EnableUndoRedo] = undoRedo);
+                    lbl.ToggleIcon(ref undoRedo, hideTextWhenTrue: true).NL().OnChanged(()=> this[TextureCfgFlags.EnableUndoRedo] = undoRedo);
                 }
 
 
-                if (lbl.IsConditionally_Entered(canEnter: this[TextureCfgFlags.EnableUndoRedo]).Nl())
+                if (lbl.IsConditionally_Entered(canEnter: this[TextureCfgFlags.EnableUndoRedo]).NL())
                 {
                     "UNDOs: Tex2D".ConstL().Edit(ref _numberOfTexture2DBackups);
-                    "RendTex".ConstL().Edit(ref _numberOfRenderTextureBackups).Nl();
+                    "RendTex".ConstL().Edit(ref _numberOfRenderTextureBackups).NL();
 
-                    "Backup manually".PL().ToggleIcon(ref backupManually).Nl();
+                    "Backup manually".PL().ToggleIcon(ref backupManually).NL();
 
                     if (_numberOfTexture2DBackups > 50 || _numberOfRenderTextureBackups > 50)
                         "Too big of a number will eat up lot of memory".PL().WriteWarning();
@@ -1268,10 +1268,10 @@ namespace PainterTool
                     "Use Z/X to undo/redo".PL().WriteOneTimeHint("ZxUndoRedo");
                 }
 
-                pegi.Nl();
+                pegi.NL();
 
                 if (!context.IsAnyEntered && IsAVolumeTexture)
-                        "Is A volume texture".PL().ToggleIcon(ref IsAVolumeTexture).Nl();
+                        "Is A volume texture".PL().ToggleIcon(ref IsAVolumeTexture).NL();
             }
         }
 
@@ -1311,7 +1311,7 @@ namespace PainterTool
                 if (this[TextureCfgFlags.TransparentLayer])
                     this[TextureCfgFlags.PreserveTransparency] = true;
 
-                pegi.Nl();
+                pegi.NL();
             }
             
 
@@ -1327,7 +1327,7 @@ namespace PainterTool
 
                     MsgPainter.PreserveTransparency.DocumentationClick();
 
-                    pegi.Nl();
+                    pegi.NL();
                 }
             }
 
@@ -1349,7 +1349,7 @@ namespace PainterTool
             if (showToggles || (this[TextureCfgFlags.Texcoord2] && !hasUv2Tag) || forceOpenUv2)
             {
                 var uv2 = this[TextureCfgFlags.Texcoord2];
-                "Use UV2".PL().ToggleIcon(ref uv2).Nl().OnChanged(()=> this[TextureCfgFlags.Texcoord2] = uv2);
+                "Use UV2".PL().ToggleIcon(ref uv2).NL().OnChanged(()=> this[TextureCfgFlags.Texcoord2] = uv2);
             }
 
             return changed;
@@ -1378,7 +1378,7 @@ namespace PainterTool
             else
                 Icon.RedoDisabled.Draw("Nothing to Redo");
 
-            pegi.Nl();
+            pegi.NL();
         }
 
         public void InspectInList(ref int edited, int ind)
@@ -1394,7 +1394,7 @@ namespace PainterTool
             if (IsPNG && IsReadable)
                 return;
 
-            pegi.Nl();
+            pegi.NL();
 
             using (pegi.Indent())
             {
@@ -1404,10 +1404,10 @@ namespace PainterTool
                 if (!IsPNG && !IsReadable)
                 {
                     "Texture isn't readable and isn't in PNG format. Can't edit. ".PL().WriteWarning();
-                    pegi.Nl();
+                    pegi.NL();
                     if (Application.isEditor)
                     {
-                        "Convert Options:".PL().Nl();// pegi.Styles.ListLabel);
+                        "Convert Options:".NL();// pegi.Styles.ListLabel);
 
                         " ".PL(10).Write();
 
@@ -1423,7 +1423,7 @@ namespace PainterTool
                 {
 
                     "Texture isn't in PNG format, transparency edits may not persist".PL().WriteWarning();
-                    pegi.Nl();
+                    pegi.NL();
                     if (Application.isEditor)
                     {
                         if ("Create .png copy".PL().Click())
@@ -1435,7 +1435,7 @@ namespace PainterTool
                 {
 
                     "Texture wasn't marked as readable, can't edit".PL().WriteWarning();
-                    pegi.Nl();
+                    pegi.NL();
 
                     if (Application.isEditor)
                     {
@@ -1444,7 +1444,7 @@ namespace PainterTool
                     }
                 }
 
-                pegi.Nl();
+                pegi.NL();
                 pegi.Line(Color.red);
 
 

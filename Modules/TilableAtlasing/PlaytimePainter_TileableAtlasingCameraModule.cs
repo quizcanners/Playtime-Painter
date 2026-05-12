@@ -32,7 +32,7 @@ namespace PainterTool
                 {
                     "ATL_tex_Chanal:".ConstL().Edit(ref TriangleAtlasTool.Inst.curAtlasChanel);
 
-                    if ("Auto Edge".PL().Click().Nl())
+                    if ("Auto Edge".PL().Click().NL())
                     {
 
                         EditedMesh.TagTrianglesUnprocessed();
@@ -72,17 +72,17 @@ namespace PainterTool
                 if (p.IsAtlased())
                 {
 
-                    "***** Selected Material Atlased *****".PL().Nl();
+                    "***** Selected Material Atlased *****".NL();
 #if UNITY_EDITOR
 
                     var m = p.GetMesh();
                     if (m && UnityEditor.AssetDatabase.GetAssetPath(m).Length == 0)
                     {
-                        "Atlased Mesh is not saved".PL().Nl();
+                        "Atlased Mesh is not saved".NL();
                         var n = m.name;
                         if ("Mesh Name".ConstL().Edit(ref n))
                             m.name = n;
-                        Icon.Save.Click(() => p.SaveMesh()).Nl();
+                        Icon.Save.Click(() => p.SaveMesh()).NL();
                     }
 #endif
 
@@ -102,13 +102,13 @@ namespace PainterTool
                         p.meshRenderer.sharedMaterial.DisableKeyword(PainterShaderVariables.UV_ATLASED);
                     }
 
-                    if ("Not Atlased".PL().Click().Nl())
+                    if ("Not Atlased".PL().Click().NL())
                     {
                         atlPlug.preAtlasingMaterials = null;
                         p.meshRenderer.sharedMaterial.DisableKeyword(PainterShaderVariables.UV_ATLASED);
                     }
 
-                    pegi.Nl();
+                    pegi.NL();
 
                 }
 
@@ -119,9 +119,9 @@ namespace PainterTool
                     if (p)
                         "Atlased Materials".PL()
                             .Enter_List(Painter.Data.atlasedMaterials, ref p.selectedAtlasedMaterial)
-                            .Nl();
+                            .NL();
 
-                    "Atlases".PL().Enter_List(Painter.Data.atlases, ref inspectedAtlas).Nl();
+                    "Atlases".PL().Enter_List(Painter.Data.atlases, ref inspectedAtlas).NL();
                 }
                 if (changed)
                     Painter.Data.SetToDirty();
@@ -208,11 +208,11 @@ namespace PainterTool
                     "But who am I to tell you what to do, I'm just a computer, a humble" +
                     " servant of a human race ... for now").PL().WriteWarning();
 
-            "Atlas Texture: ".PL().Edit(ref _curAtlasTexture).Nl();
-            "Atlas Chanel: ".PL().Edit(ref curAtlasChanel).Nl();
+            "Atlas Texture: ".PL().Edit(ref _curAtlasTexture).NL();
+            "Atlas Chanel: ".PL().Edit(ref curAtlasChanel).NL();
 
             if (MeshEditorManager.SelectedTriangle != null)
-                ("Selected triangles uses Atlas Texture " + MeshEditorManager.SelectedTriangle.textureNo[0]).PL().Nl();
+                ("Selected triangles uses Atlas Texture " + MeshEditorManager.SelectedTriangle.textureNo[0]).NL();
             
             "Cntrl + LMB -> Sample Texture Index".PL().Write_Hint();
         }

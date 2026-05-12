@@ -1373,10 +1373,10 @@ namespace PainterTool
         }
 #endif
 
-        private readonly Gate.Frame _frameGate = new(Gate.InitialValue.StartArmed);
+        private readonly Gate.Frame _frameGate = new();
         public void ManagedUpdateOnFocused()
         {
-            if (!_frameGate.TryEnter()) 
+            if (!_frameGate.TryConsume()) 
                 return;
             
             if (this == _mouseOverPaintableGraphicElement)

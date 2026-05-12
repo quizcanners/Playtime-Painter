@@ -9,7 +9,7 @@ namespace PainterTool
 
     [ExecuteInEditMode]
     [AddComponentMenu("Playtime Painter/Textures Pool")]
-    public class Singleton_TexturesPool : Singleton.BehaniourBase  
+    public class Singleton_TexturesPool : Singleton.BehaviourBase  
     {
         public static Singleton_TexturesPool ForcedInstance
         {
@@ -105,14 +105,14 @@ namespace PainterTool
 
         public override void Inspect()
         {
-            pegi.Nl();
+            pegi.NL();
             
-            collection.Edit_Dictionary(collectionBySize).Nl();
+            collection.Edit_Dictionary(collectionBySize).NL();
 
             if (!collection.IsAnyEntered)
             {
-                "Data (Non Color) Texture".PL().ToggleIcon(ref nonColorData).Nl();
-                "Default Size:".ConstL().SelectPow2(ref defaultWidth, 16, 4096).Nl();
+                "Data (Non Color) Texture".PL().ToggleIcon(ref nonColorData).NL();
+                "Default Size:".ConstL().SelectPow2(ref defaultWidth, 16, 4096).NL();
             }
         }
 

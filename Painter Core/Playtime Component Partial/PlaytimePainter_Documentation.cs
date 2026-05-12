@@ -21,7 +21,7 @@ namespace PainterTool
             {
                 using (_context.StartContext())
                 {
-                    if ("About".PL().IsEntered().Nl())
+                    if ("About".PL().IsEntered().NL())
                     {
                         ("This Component allows you to paint on this GameObject's Renderer's Material's Texture (Yes, there is a bit of hierarchy). It can also edit the mesh. " +
                         "All tools & configurations are accessible from within this inspector. " +
@@ -34,35 +34,35 @@ namespace PainterTool
                         "").F(pegi.EnvironmentNl).PL().WriteBig();
                     }
 
-                    if ("How to Use Painter".PL().IsEntered().Nl())
+                    if ("How to Use Painter".PL().IsEntered().NL())
                     {
                         using (_context_HowToPaint.StartContext())
                         {
-                            if ("Painter Component".PL().IsEntered().Nl())
+                            if ("Painter Component".PL().IsEntered().NL())
                             {
                                 "{0} provides the default interface to all of the Platime Painter functionality.".F(nameof(PainterComponent)).PL().WriteBig();
                                 ("To modify textures during gameplay you should use {0} class directly. Create a command by feeding it " +
                                     "Texture (what to paint), Stroke(where to paint) and Brush(how to paint it)").F(nameof(Painter.Command)).PL().WriteBig();
                             }
 
-                            if ("Painter Camera".PL().IsEntered().Nl())
+                            if ("Painter Camera".PL().IsEntered().NL())
                             {
                                 "{0} will be automatically created in the scene to help manage all the painting processes.".F(nameof(Singleton_PainterCamera)).PL().WriteBig();
                             }
 
-                            if ("Paint Command: (Texture + Brush + Stroke)".PL().IsEntered().Nl())
+                            if ("Paint Command: (Texture + Brush + Stroke)".PL().IsEntered().NL())
                             {
                                 "{0} usually requires 3 elements to be created. It can also be reused. For World-Space brush you will also need to provide the Game Object.".F(nameof(Painter.Command)).PL().WriteBig();
                             }
 
-                            if ("Brush Configuration".PL().IsEntered().Nl())
+                            if ("Brush Configuration".PL().IsEntered().NL())
                             {
                                 ("{0} class contains all the configurations for a brush. While all instances of Painter Tool use a shared static instance. " +
                                     "For your other needs you can create more brushes. Examples included with the asset use {1} to configure additional brushes.")
                                     .F(nameof(Brush), nameof(SO_BrushConfigScriptableObject)).PL().WriteBig();
                             }
 
-                            if ("Stroke".PL().IsEntered().Nl())
+                            if ("Stroke".PL().IsEntered().NL())
                             {
                                 ("{0} is class that contains coordinates of where to paint. It would be World Space coordinates for Sphere Brush, and UV-space coordinates for other brushes." +
                                     "Stroke will often be created from RaycastHit result. " +
@@ -72,11 +72,11 @@ namespace PainterTool
                         }
                     }
 
-                    if ("FAQ".PL().IsEntered().Nl())
+                    if ("FAQ".PL().IsEntered().NL())
                     {
                         using (_context_FAQ.StartContext())
                         {
-                            if ("Can I integrate Painter into my game?".PL().IsEntered().Nl())
+                            if ("Can I integrate Painter into my game?".PL().IsEntered().NL())
                             {
                                 (" There is no reason why you can't. This asset doesn't contain or depend on any plugins and does everything using Unity functions. " + Environment.NewLine +
                                  " If you have downloaded Examples folder, there should be a simple scripts that use Paint functions." + Environment.NewLine +
@@ -85,7 +85,7 @@ namespace PainterTool
                                  " interface. It should show warnings/hints when something needs to be set up. ").PL().WriteBig();
                             }
 
-                            if ("How do I Save/Load/Undo changes to textures?".PL().IsEntered().Nl())
+                            if ("How do I Save/Load/Undo changes to textures?".PL().IsEntered().NL())
                             {
                                 ("Undo/Redo needs to be enabled per texture in {0}. Otherwise there are just too many scenarios when lots of memory will be used due to unwanted backups and redo steps.".F(MsgPainter.TextureSettings.GetText()) +
                                   " It is possible to save texture during runtime. In Texture Setting -> Texture Processors there is a section to Save/Load textures during runtime. It is there for testing." +
@@ -93,7 +93,7 @@ namespace PainterTool
                                   "load from it. If not saved, any changes to the texture will be lost once Unity is restarted, or texture reimported.").PL().WriteBig();
                             }
 
-                            if ("What should I be careful about?".PL().IsEntered().Nl())
+                            if ("What should I be careful about?".PL().IsEntered().NL())
                             {
                                 ("I tried to forsee as many scenarious as possible. So deleting something shouldn't be a problem for Playtime Painter." +
                                  "It's best not to move the Tools folder or it's contents though. As of now the userbase is not huge, and feedback is scares. " +
@@ -103,22 +103,22 @@ namespace PainterTool
                         }
                     }
 
-                    if ("Performance/Quality tips".PL().IsEntered().Nl())
+                    if ("Performance/Quality tips".PL().IsEntered().NL())
                     {
                         using (_context_PerfTip.StartContext())
                         {
-                            if ("Slower in Editor in Android/iOS mode".PL().IsEntered().Nl())
+                            if ("Slower in Editor in Android/iOS mode".PL().IsEntered().NL())
                             {
                                 "If Editor is set for Android/iOS then Unity will try to emulate that API and as a result, painting will be slower.".PL()
                                     .WriteBig();
                             }
 
-                            if ("Use GPU brush, big brush for CPU is slow.".PL().IsEntered().Nl())
+                            if ("Use GPU brush, big brush for CPU is slow.".PL().IsEntered().NL())
                             {
                                 "GPU brush is always faster for every task. CPU brush uses code written in C#, so it is much easier to add your own blit modes to it, but it gets slower the bigger the brush gets.".PL().WriteBig();
                             }
 
-                            if ("Sphere brush is the best".PL().IsEntered().Nl())
+                            if ("Sphere brush is the best".PL().IsEntered().NL())
                             {
                                 (" Sphere brush is the best for editing complex models. It uses world space instead of texture space so the result is often more as one would expect." +
                                   " Since it is a GPU brush, performance should be good. It is possible to reduce the size of painting buffers in ToolSettings->PainterCamera->Buffers to increase performance." +
@@ -127,7 +127,7 @@ namespace PainterTool
                                   " undoubtfully come with performance cost (when used)").PL().WriteBig();
                             }
 
-                            if ("Fold In Material".PL().IsEntered().Nl())
+                            if ("Fold In Material".PL().IsEntered().NL())
                             {
                                 ("This one may be a temporary issue, but I noticed that when Inspector is showing a material, in some cases Editor slows down." +
                                     "I often use the Lock icon on the Painter Component to hide other UI outside of component to maximize it's performance"
@@ -136,7 +136,7 @@ namespace PainterTool
                         }
                     }
 
-                    if ("Good to know, release notes".PL().IsEntered().Nl())
+                    if ("Good to know, release notes".PL().IsEntered().NL())
                     {
                         using (_context_Useful.StartContext())
                         {
@@ -146,24 +146,24 @@ namespace PainterTool
                                     " to current version only in most cases. ").PL().WriteBig();
                             }
 
-                            if ("MSAA + HDR results in one frame delay".PL().IsEntered().Nl())
+                            if ("MSAA + HDR results in one frame delay".PL().IsEntered().NL())
                             {
 
                             }
                         }
                     }
 
-                    if ("Useful Links".PL().IsEntered().Nl())
+                    if ("Useful Links".PL().IsEntered().NL())
                     {
                         " Something I often use when writing shaders. ".PL().WriteBig();
 
-                        if ("Simple circle shader template".PL().ClickText(15).Nl())
+                        if ("Simple circle shader template".PL().ClickText(15).NL())
                             Application.OpenURL("https://gist.github.com/quizcanners/b90d2644d7b990d0574307218478383a");
 
-                        if ("Shader Cheat-Sheet".PL().ClickText(15).Nl())
+                        if ("Shader Cheat-Sheet".PL().ClickText(15).NL())
                             Application.OpenURL("https://gist.github.com/quizcanners/0da1cbad4b1e2187af73f6ab52a6dabb");
 
-                        if ("Shader commands".PL().ClickText(15).Nl())
+                        if ("Shader commands".PL().ClickText(15).NL())
                             Application.OpenURL("https://gist.github.com/quizcanners/6bc0b06172977c1a324e81e626079fb2");
                     }
                 }

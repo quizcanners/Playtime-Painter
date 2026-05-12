@@ -68,17 +68,17 @@ namespace PainterTool {
         void IPEGI.Inspect() {
 
             "Material:".ConstL().Write(material);
-            pegi.Nl();
+            pegi.NL();
 
             if (material) {
 
                 ("Shader: " + material.shader).PL().Write();
 
                 if (material.shader)
-                    pegi.ClickHighlight(material.shader).Nl();
+                    pegi.ClickHighlight(material.shader).NL();
             }
 
-            "Color to Vertex color on Merge".PL().ToggleIcon(ref colorToVertexColorOnMerge).Nl();
+            "Color to Vertex color on Merge".PL().ToggleIcon(ref colorToVertexColorOnMerge).NL();
 
             "Textures".PL().Edit_List(materialsTextureFields);
 
@@ -88,12 +88,12 @@ namespace PainterTool {
 
                 if (colorFields.Count > 0) {
 
-                    "Colors".PL(style: pegi.Styles.ListLabel).Nl();
+                    "Colors".PL(style: pegi.Styles.ListLabel).NL();
 
                     foreach (var colorField in colorFields)
                     {
                         colorField.PL().Write_ForCopy();
-                        pegi.Nl();
+                        pegi.NL();
                     }
 
                     //"Colors".write_List(colorFields).nl();

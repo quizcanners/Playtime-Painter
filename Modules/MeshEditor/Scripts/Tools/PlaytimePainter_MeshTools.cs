@@ -169,7 +169,7 @@ namespace PainterTool.MeshEditing {
            // var m = MeshMGMT;
 
             "OnClick:".ConstL().Write();
-            if ((_mergeUnMerge ? "Merging (Shift: Unmerge)" : "Smoothing (Shift: Unsmoothing)").PL().Click().Nl())
+            if ((_mergeUnMerge ? "Merging (Shift: Unmerge)" : "Smoothing (Shift: Unsmoothing)").PL().Click().NL())
                 _mergeUnMerge = !_mergeUnMerge;
 
             if ("Sharp All".PL().Click())
@@ -180,7 +180,7 @@ namespace PainterTool.MeshEditing {
                 Painter.Data.newVerticesSmooth = false;
             }
 
-            if ("Smooth All".PL().Click().Nl())
+            if ("Smooth All".PL().Click().NL())
             {
                 foreach (var vr in EditedMesh.meshPoints)
                     vr.smoothNormal = true;
@@ -196,7 +196,7 @@ namespace PainterTool.MeshEditing {
                 Painter.Data.newVerticesUnique = false;
             }
 
-            if ("All unique".PL().Click().Nl())
+            if ("All unique".PL().Click().NL())
             {
                 foreach (var t in EditedMesh.triangles)
                     EditedMesh.GiveTriangleUniqueVertices(t);
@@ -367,9 +367,9 @@ namespace PainterTool.MeshEditing {
         public override string ToString() => "triangle Sub Mesh index";
 
        public override void Inspect() {
-            "Sub Mesh".ConstL().Select(ref _curSubMesh, 0, EditedMesh.subMeshCount).Nl();
+            "Sub Mesh".ConstL().Select(ref _curSubMesh, 0, EditedMesh.subMeshCount).NL();
             
-            if ("Make all 0".PL().Click().Nl())
+            if ("Make all 0".PL().Click().NL())
                 EditedMesh.SubMeshIndex = 0;
 
             if ("Delete Sub Mesh".PL().Click())

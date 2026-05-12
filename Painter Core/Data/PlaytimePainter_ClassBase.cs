@@ -15,7 +15,7 @@ namespace PainterTool
         public abstract void DecodeTag(string key, CfgData data);
     }
 
-    public class PainterSystemMono : Singleton.BehaniourBase, ICfg, IPEGI
+    public class PainterSystemMono : Singleton.BehaviourBase, ICfg, IPEGI
     {
         #region Encode & Decode
        // private readonly UnrecognizedTagsList _uTags = new UnrecognizedTagsList();

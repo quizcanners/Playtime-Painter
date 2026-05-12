@@ -215,11 +215,11 @@ namespace PainterTool {
 
         public  Vector3 CameraProjectionTarget => GetCameraProjectionTarget(uvTo);
 
-        private readonly Gate.Frame _frameGate = new(Gate.InitialValue.StartArmed);
+        private readonly Gate.Frame _frameGate = new();
 
         public void TrySetPreviousValues() 
         {
-            if (_frameGate.TryEnter())
+            if (_frameGate.TryConsume())
             {
                 previousDelta = MouseDownEvent ? Vector2.zero : (uvTo - uvFrom);
                 uvFrom = uvTo;

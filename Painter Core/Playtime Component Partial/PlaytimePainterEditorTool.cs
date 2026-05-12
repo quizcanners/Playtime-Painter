@@ -22,7 +22,7 @@ namespace PainterTool
         private void OnEnable() {
             m_IconContent = new GUIContent
             {
-                image = Icon.Painter.GetIcon(),
+                image = Icon.Painter.GetIcon().texture,
                 text = SO_PainterDataAndConfig.ToolName,
                 tooltip = "Add Playtime Painter Component to objects to edit their textures/meshes"
             };

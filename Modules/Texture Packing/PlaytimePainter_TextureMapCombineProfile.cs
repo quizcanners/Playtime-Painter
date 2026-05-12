@@ -155,11 +155,11 @@ namespace PainterTool.TexturePacking
         {
             var p = InspectedPainter;
 
-            pegi.Nl();
+            pegi.NL();
 
-           "Name".ConstL().Edit(ref _name).Nl();
+           "Name".ConstL().Edit(ref _name).NL();
 
-            "Color texture ".PL().ToggleIcon(ref _isColor).Nl();
+            "Color texture ".PL().ToggleIcon(ref _isColor).NL();
 
             var usingBumpStrength = false;
             var usingColorSelector = false;
@@ -168,7 +168,7 @@ namespace PainterTool.TexturePacking
             for (var c = 0; c < 4; c++)
             {
                 var ch = _channel[c];
-                ((ColorChanel)c).GetIcon().Toggle(ref ch.enabled);
+                ((ColorChanel)c).GetIcon().texture.Toggle(ref ch.enabled);
 
                 if (ch.enabled)
                 {
@@ -187,30 +187,30 @@ namespace PainterTool.TexturePacking
 
                 pegi.Line();
 
-                pegi.Nl();
+                pegi.NL();
             }
 
-            if (usingBumpStrength) "Bump Strength".PL().Edit(ref bumpStrength).Nl();
-            if (usingColorSelector) "Color".PL().Edit(ref fillColor).Nl();
+            if (usingBumpStrength) "Bump Strength".PL().Edit(ref bumpStrength).NL();
+            if (usingColorSelector) "Color".PL().Edit(ref fillColor).NL();
             if (usingGlossMap)
             {
 
                 if ((sets == null || sets.heightMap) &&
-                 "Gloss Mip -= Height Noise".PL().Toggle(ref glossNoiseFromHeight).Nl())
+                 "Gloss Mip -= Height Noise".PL().Toggle(ref glossNoiseFromHeight).NL())
                     _glossNoiseFromBump = false;
 
                 if ((sets == null || sets.normalMap)
-                    && "Gloss Mip -= Normal Noise".PL().Toggle(ref _glossNoiseFromBump).Nl())
+                    && "Gloss Mip -= Normal Noise".PL().Toggle(ref _glossNoiseFromBump).NL())
                     glossNoiseFromHeight = false;
 
                 if (glossNoiseFromHeight || _glossNoiseFromBump)
-                    "Fraction".PL().Edit(ref bumpNoiseInGlossFraction, 0f, 40f).Nl();
+                    "Fraction".PL().Edit(ref bumpNoiseInGlossFraction, 0f, 40f).NL();
 
             }
 
             if (sets != null)
             {
-                if ("Combine".PL().Click().Nl())
+                if ("Combine".PL().Click().NL())
                     Combine(sets, p);
 
                 if (p)
@@ -244,7 +244,7 @@ namespace PainterTool.TexturePacking
 
                 rls[_sourceRole].Inspect(ref sourceChannel);
             }
-            pegi.Nl();
+            pegi.NL();
         }
 
         #endregion
@@ -396,7 +396,7 @@ namespace PainterTool.TexturePacking
 
         public bool Inspect(ref int selectedChannel)
         {
-            var changed = ".".PL(10).Select_Index(ref selectedChannel, GetChannels).Nl();
+            var changed = ".".PL(10).Select_Index(ref selectedChannel, GetChannels).NL();
 
             return changed;
         }

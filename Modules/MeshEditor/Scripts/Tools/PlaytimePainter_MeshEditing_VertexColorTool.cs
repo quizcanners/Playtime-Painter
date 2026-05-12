@@ -45,20 +45,20 @@ namespace PainterTool.MeshEditing
             var p = InspectedPainter;
 
             InspectDetectionMode();
-            pegi.Nl();
+            pegi.NL();
 
             //"Mode".PegiLabel(50).Edit_Enum(ref _detectionMode).Nl();
 
-            "Make Vertex Unique On Paint".PL().ToggleIcon(ref Painter.Data.makeVerticesUniqueOnEdgeColoring).Nl();
+            "Make Vertex Unique On Paint".PL().ToggleIcon(ref Painter.Data.makeVerticesUniqueOnEdgeColoring).NL();
 
 
             "Paint Radius".PL().ToggleIcon(ref _isPaintingWithRadius, hideTextWhenTrue: true);
             if (_isPaintingWithRadius)
                 "Radius".ConstL().Edit(ref _radiusOfPainting, min: em.averageSize * 0.001f, max: em.averageSize);
 
-            pegi.Nl();
+            pegi.NL();
 
-            "Flow".ConstL().Edit_01(ref _alpha).Nl();
+            "Flow".ConstL().Edit_01(ref _alpha).NL();
 
             if (em.subMeshCount > 1)
             {
@@ -75,12 +75,12 @@ namespace PainterTool.MeshEditing
                 if (selectedSubMesh < em.subMeshCount && "Apply".PL().Click())
                     em.ColorSubMesh(selectedSubMesh, col);
 
-                pegi.Nl();
+                pegi.NL();
 
             }
 
             br.ColorSliders();
-            pegi.Nl();
+            pegi.NL();
 
             if (p.MeshProfile == null)
                 "No Mesh Packaging profile selected".PL().WriteWarning();
@@ -93,17 +93,17 @@ namespace PainterTool.MeshEditing
             }
 
 
-            if (("Paint All with Brush Color").PL().Click().Nl())
+            if (("Paint All with Brush Color").PL().Click().NL())
                 em.PaintAll(br.Color);
 
-            "Submeshes".PL(style: pegi.Styles.ListLabel).Nl();
+            "Submeshes".PL(style: pegi.Styles.ListLabel).NL();
 
             for (int i = 0; i <= em.maxGroupIndex; i++)
             {
 
                 "{0}:".F(i).PL(20).Write();
 
-                var c = em.groupColors[i];
+                var c = em.groupColors.GetOrCreate(i);
 
                 if (Icon.Refresh.Click("Get Actual color") || c == default)
                 {
@@ -123,7 +123,7 @@ namespace PainterTool.MeshEditing
 
             }
 
-            pegi.Nl();
+            pegi.NL();
 
             "Recolor group On Edit".PL().ToggleIcon(ref constantUpdateOnGroupColors);
 
@@ -131,9 +131,9 @@ namespace PainterTool.MeshEditing
                                                                      "After changing color of the group, you can click on the brush to the right to apply the color." +
                                                                      "Alternatively, you can enable Recolor_Group_On_Edit so that change will be applied instantly."));
 
-            pegi.Nl();
+            pegi.NL();
 
-            "Paint Extrusion [-1 1] To Alpha".PL().ClickConfirm("PwAmb").OnChanged(PaintExtrusionToAlpha).Nl();
+            "Paint Extrusion [-1 1] To Alpha".PL().ClickConfirm("PwAmb").OnChanged(PaintExtrusionToAlpha).NL();
 
         }
 

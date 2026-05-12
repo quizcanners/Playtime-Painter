@@ -155,7 +155,7 @@ namespace PainterTool
 
             CheckShader(ref previewBrush, "Playtime Painter/Editor/Preview/Brush", forceReload);
 
-            CheckShader(ref previewMesh, "Playtime Painter/Editor/Preview/Mesh", forceReload);
+            CheckShader(ref previewMesh, "Playtime Painter/Editor/Preview/Mesh", forceReload); // Playtime Painter/Editor/Preview/Mesh
 
             CheckShader(ref bufferCopyDownscaleX4, "Playtime Painter/Buffer Blit/DownScaleX4", forceReload);
 
@@ -528,38 +528,38 @@ namespace PainterTool
         {
             using (_context.StartContext())
             {
-                pegi.Nl();
+                pegi.NL();
 
-                if ("Data Lists".PL().IsEntered().Nl())
+                if ("Data Lists".PL().IsEntered().NL())
                     InspectLists();
 
-                if ("Settings".PL().IsEntered().Nl())
+                if ("Settings".PL().IsEntered().NL())
                 {
-                    if ("Don't Build with Painter Shaders".PL().ToggleIcon(ref dontIncludeShaderInBuild).Nl())
+                    if ("Don't Build with Painter Shaders".PL().ToggleIcon(ref dontIncludeShaderInBuild).NL())
                         CheckShaders(forceReload: true);
 
 #if UNITY_EDITOR
 
-                    if ("Enable PlayTime UI".PL().ToggleIcon(ref enablePainterUIonPlay).Nl())
+                    if ("Enable PlayTime UI".PL().ToggleIcon(ref enablePainterUIonPlay).NL())
                         Painter.MeshManager.StopEditingMesh();
 
                     "Hide documentation".PL().ToggleIcon(ref hideDocumentation);
                     MsgPainter.aboutDisableDocumentation.DocumentationClick();
-                    pegi.Nl();
+                    pegi.NL();
 
-                    "Teaching Notifications".PL("Will show some notifications on the screen").ToggleIcon(ref showTeachingNotifications).Nl();
+                    "Teaching Notifications".PL("Will show some notifications on the screen").ToggleIcon(ref showTeachingNotifications).NL();
 
-                    "Where to save content".PL(style: pegi.Styles.ListLabel).Nl();
+                    "Where to save content".PL(style: pegi.Styles.ListLabel).NL();
 
-                    "Textures".ConstL().Edit(ref texturesFolderName).Nl();
+                    "Textures".ConstL().Edit(ref texturesFolderName).NL();
 
-                    "Atlases: {0}/".F(texturesFolderName).PL(120).Edit(ref atlasFolderName).Nl();
+                    "Atlases: {0}/".F(texturesFolderName).PL(120).Edit(ref atlasFolderName).NL();
 
-                    "Materials".ConstL().Edit(ref materialsFolderName).Nl();
+                    "Materials".ConstL().Edit(ref materialsFolderName).NL();
 
-                    "Default for New Material".PL().Edit(ref defaultMaterial).Nl();
+                    "Default for New Material".PL().Edit(ref defaultMaterial).NL();
 
-                    "Meshes".ConstL().Edit(ref meshesFolderName).Nl();
+                    "Meshes".ConstL().Edit(ref meshesFolderName).NL();
 
 #endif
                 }
@@ -567,10 +567,10 @@ namespace PainterTool
                 if (!BrushConfig)
                     "Brush Config not found, create {0} from context menu".F(SO_BrushConfigScriptableObject.FILE_NAME).PL().WriteWarning();
 
-                "Shaders".PL().Enter_List_UObj(shadersToBuldWith).Nl();
+                "Shaders".PL().Enter_List_UObj(shadersToBuldWith).NL();
 
-                if (!BrushConfig || _context.IsCurrentEntered)
-                    "Brush Config".PL().Edit(ref BrushConfig).Nl();
+                if (!BrushConfig || _context.IsPreviousEntered)
+                    "Brush Config".PL().Edit(ref BrushConfig).NL();
 
                 if (_context.IsAnyEntered == false)
                 {
@@ -592,7 +592,7 @@ namespace PainterTool
                         //this.LoadCfgData();
                     }
 
-                    pegi.Nl();
+                    pegi.NL();
 
                     if (pegi.Click(UiIcons.Discord, "Join Discord", 64))
                         PainterComponent.Open_Discord();
@@ -603,7 +603,7 @@ namespace PainterTool
                     if (pegi.Click(UiIcons.Email, "Report a bug / send suggestion / ask question.", 64))
                         PainterComponent.Open_Email();
 
-                    pegi.Nl();
+                    pegi.NL();
 
                 }
             }
@@ -615,24 +615,24 @@ namespace PainterTool
             {
                 var changes = pegi.ChangeTrackStart();
 
-                _imagesInspectorMeta.Enter_List(imgMetas).Nl();
+                _imagesInspectorMeta.Enter_List(imgMetas).NL();
 
-                "Mat Metas".PL().Enter_List(matMetas, ref _inspectedMaterial).Nl();
+                "Mat Metas".PL().Enter_List(matMetas, ref _inspectedMaterial).NL();
 
-                "Source Textures".PL().Enter_List_UObj(sourceTextures).Nl();
+                "Source Textures".PL().Enter_List_UObj(sourceTextures).NL();
 
-                "Masks".PL().Enter_List_UObj(masks).Nl();
+                "Masks".PL().Enter_List_UObj(masks).NL();
 
-                "Decals".PL().Enter_List(decals, ref _inspectedDecal).Nl();
+                "Decals".PL().Enter_List(decals, ref _inspectedDecal).NL();
 
-                "Mesh Packaging solutions".PL().Enter_List(meshPackagingSolutions, ref _inspectedMeshPackSol).Nl();
+                "Mesh Packaging solutions".PL().Enter_List(meshPackagingSolutions, ref _inspectedMeshPackSol).NL();
 
-                if (_contextLists.IsCurrentEntered)
+                if (_contextLists.IsPreviousEntered)
                 {
 #if UNITY_EDITOR
                     Object newProfile = null;
 
-                    if ("Drop New Profile Here:".PL().Edit(ref newProfile).Nl())
+                    if ("Drop New Profile Here:".PL().Edit(ref newProfile).NL())
                     {
                         var mSol = new MeshPackagingProfile();
                         mSol.Decode(new CfgData(QcFile.Load.TryLoadAsTextAsset(newProfile)));

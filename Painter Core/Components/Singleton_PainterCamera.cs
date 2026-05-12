@@ -644,11 +644,11 @@ namespace PainterTool {
 
         public static double lastManagedUpdate;
 
-        private readonly Gate.Frame _frameGate = new(Gate.InitialValue.StartArmed);
+        private readonly Gate.Frame _frameGate = new();
 
         public void ManagedUpdate() {
 
-            if (!_frameGate.TryEnter())
+            if (!_frameGate.TryConsume())
                 return; 
 
             if (!this || !Painter.Data)
@@ -752,19 +752,19 @@ namespace PainterTool {
         {
             using (_context.StartContext())
             {
-                pegi.Nl();
+                pegi.NL();
 
                 if ("Data && Settings".PL().IsEntered())
                 {
-                    pegi.Nl();
-                    "Painter Data".PL().Edit(ref dataHolder).Nl();
+                    pegi.NL();
+                    "Painter Data".PL().Edit(ref dataHolder).NL();
 
                     if (Painter.Data)
-                        Painter.Data.Nested_Inspect().Nl();
+                        Painter.Data.Nested_Inspect().NL();
                     else
                     {
                         "NO CONFIG Scriptable Object".PL().WriteWarning();
-                        pegi.Nl();
+                        pegi.NL();
                         DependenciesInspect(true);
                     }
                 }
@@ -772,24 +772,24 @@ namespace PainterTool {
                 if (_context.IsAnyEntered == false && Painter.Data)
                     pegi.ClickHighlight(Painter.Data);
 
-                pegi.Nl();
+                pegi.NL();
 
                 if ("Painter Camera".PL().IsEntered())
                     DependenciesInspect(true);
 
-                pegi.Nl();
+                pegi.NL();
 
-                if ("Depth Projector Camera".PL().IsEntered().Nl())
+                if ("Depth Projector Camera".PL().IsEntered().NL())
                 {
                     if (Singleton.TryGet<Singleton_DepthProjectorCamera>(out var s))
-                        s.Nested_Inspect().Nl();
+                        s.Nested_Inspect().NL();
                     else {
                         if ("Instantiate".PL().Click())
                             Painter.GetOrCreateProjectorCamera();
                     }
                 }
 
-                if ("Painter Camera Modules".PL().IsEntered(showLabelIfTrue: false).Nl_ifNotEntered())
+                if ("Painter Camera Modules".PL().IsEntered(showLabelIfTrue: false).NL_ifNotEntered())
                 {
                     _modulesMeta.Edit_List(CameraModuleBase.modules, CameraModuleBase.all);
 
@@ -798,25 +798,25 @@ namespace PainterTool {
                         if ("Find Modules".PL().Click())
                             CameraModuleBase.RefreshModules();
 
-                        if ("Delete Modules".PL().Click().Nl())
+                        if ("Delete Modules".PL().Click().NL())
                             CameraModuleBase.modules = null;
                     }
 
-                    pegi.Nl();
+                    pegi.NL();
                 }
 
-                if ("Global Shader Variables".PL().IsEntered().Nl())
+                if ("Global Shader Variables".PL().IsEntered().NL())
                     PainterShaderVariables.Inspect();
 
-                pegi.Nl();
+                pegi.NL();
 
-                if ("Utils".PL().IsEntered().Nl())
+                if ("Utils".PL().IsEntered().NL())
                     QcUtils.InspectAllUtils();
 
-                pegi.Nl();
+                pegi.NL();
 
                 if (!_context.IsAnyEntered)
-                    "Latest Paint Shader (For Debug)".PL().Edit(ref _latestPaintShaderDebug).Nl();
+                    "Latest Paint Shader (For Debug)".PL().Edit(ref _latestPaintShaderDebug).NL();
             }
         }
 
@@ -830,22 +830,22 @@ namespace PainterTool {
             {
                 if (showAll)
                 {
-                    pegi.Nl();
+                    pegi.NL();
 
-                    if ("Buffers".PL().IsEntered().Nl())
+                    if ("Buffers".PL().IsEntered().NL())
                     {
                         RenderTextureBuffersManager.Inspect();
-                        pegi.Nl();
+                        pegi.NL();
 #if UNITY_EDITOR
-                        "Disable Second Buffer Update (Debug Mode)".PL().ToggleIcon(ref disableSecondBufferUpdateDebug).Nl();
+                        "Disable Second Buffer Update (Debug Mode)".PL().ToggleIcon(ref disableSecondBufferUpdateDebug).NL();
 #endif
 
                         return changed;
                     }
 
-                    pegi.Nl();
+                    pegi.NL();
 
-                    "Download Manager".PL().Enter_Inspect(Painter.DownloadManager).Nl();
+                    "Download Manager".PL().Enter_Inspect(Painter.DownloadManager).NL();
 
                     if (_dependencyContext.IsAnyEntered == false)
                       
@@ -854,18 +854,18 @@ namespace PainterTool {
                     {
                             pegi.FullWindow.DocumentationClickOpen("You can enable URL field in the Optional UI elements to get texture directly from web");
 
-                            (Painter.IsLinearColorSpace ? "Linear" : "Gamma").PL().Nl();
+                            (Painter.IsLinearColorSpace ? "Linear" : "Gamma").NL();
 
 
 #if UNITY_EDITOR
-                        if ("Refresh Brush Shaders".PL().Click().Nl())
+                        if ("Refresh Brush Shaders".PL().Click().NL())
                         {
                                 Painter.Data.CheckShaders(true);
                             pegi.GameView.ShowNotification("Shaders Refreshed");
                         }
 #endif
 
-                        "Using layer:".PL().Edit_LayerMask(ref Painter.Data.playtimePainterLayer).Nl();
+                        "Using layer:".PL().Edit_LayerMask(ref Painter.Data.playtimePainterLayer).NL();
                     }
                 }
 
@@ -874,15 +874,15 @@ namespace PainterTool {
 
             #if UNITY_EDITOR
             if (!Painter.Data)  {
-                pegi.Nl();
-                "No data Holder".ConstL().Edit(ref dataHolder).Nl();
+                pegi.NL();
+                "No data Holder".ConstL().Edit(ref dataHolder).NL();
 
                 if (Icon.Refresh.Click("Try to find it")) 
                 {
                     _triedToFindPainterData = false;
                 }
 
-                if ("Create".PL().Click().Nl()) 
+                if ("Create".PL().Click().NL()) 
                 {
                     _triedToFindPainterData = false;
 
@@ -902,17 +902,17 @@ namespace PainterTool {
            
             if (!painterCamera) 
             {
-                pegi.Nl();
+                pegi.NL();
                 "no painter camera".PL().WriteWarning();
-                pegi.Nl();
+                pegi.NL();
             }
             else
             {
                 if (painterCamera.clearFlags != CameraClearFlags.Nothing)
                 {
-                    pegi.Nl();
+                    pegi.NL();
                     "Painter camera is not set to DontClear".PL().WriteWarning();
-                    if ("Set to DontClear".PL().Click().Nl())
+                    if ("Set to DontClear".PL().Click().NL())
                     {
                         painterCamera.clearFlags = CameraClearFlags.Nothing;
                         painterCamera.SetToDirty();
@@ -927,7 +927,7 @@ namespace PainterTool {
             bool depthAsMain = depthCamera && (depthCamera == MainCamera);
 
             if (showOthers || !MainCamera || depthAsMain) {
-                pegi.Nl();
+                pegi.NL();
 
                 var cam = MainCamera;
 
@@ -947,17 +947,17 @@ namespace PainterTool {
                         pegi.GameView.ShowNotification("No camera is tagged as main");
                 }
 
-                pegi.Nl();
+                pegi.NL();
 
                 if (depthAsMain) {
                     "Depth projector camera is set as Main Camera - this is likely a mistake".PL().WriteWarning();
-                    pegi.Nl();
+                    pegi.NL();
                 }
 
                 if (!cam)
                     "No Main Camera found. Playtime Painting will not be possible".PL().WriteWarning();
 
-                pegi.Nl();
+                pegi.NL();
 
             }
 

@@ -62,7 +62,7 @@ namespace PainterTool.ComponentModules {
 
                 if (!gr.raycastTarget) {
                     "Raycast target on UI is disabled, enable for painting".PL().WriteWarning();
-                    if ("Enable Raycasts on UI".PL().Click().Nl())
+                    if ("Enable Raycasts on UI".PL().Click().NL())
                         gr.raycastTarget = true;
                 }
 

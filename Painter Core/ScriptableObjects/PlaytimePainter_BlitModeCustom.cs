@@ -20,18 +20,18 @@ namespace PainterTool
 
         void IPEGI.Inspect()
         {
-            "Blit Mode Shader".ConstL().Edit(ref shader).Nl();
+            "Blit Mode Shader".ConstL().Edit(ref shader).NL();
 
-            "Select texture to copy from".PL().ToggleIcon(ref selectSourceTexture).Nl();
+            "Select texture to copy from".PL().ToggleIcon(ref selectSourceTexture).NL();
             if (selectSourceTexture)
             {
-                "Source Texture".PL().Edit(ref sourceTexture).Nl();
+                "Source Texture".PL().Edit(ref sourceTexture).NL();
             }
 
-            "Using World Space Position".PL().ToggleIcon(ref usingWorldSpacePosition).Nl();
+            "Using World Space Position".PL().ToggleIcon(ref usingWorldSpacePosition).NL();
 
-            "Uses brush color".PL().ToggleIcon(ref showColorSliders).Nl();
-            "Double Buffer".PL().ToggleIcon(ref doubleBuffer).Nl();
+            "Uses brush color".PL().ToggleIcon(ref showColorSliders).NL();
+            "Double Buffer".PL().ToggleIcon(ref doubleBuffer).NL();
             
             if (!shader)
             {

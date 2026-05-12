@@ -41,7 +41,7 @@ namespace PainterTool.MeshEditing
         public override void Inspect()
         {
             InspectDetectionMode();
-            pegi.Nl();
+            pegi.NL();
 
             "Weight to paint: ".PL().Edit(ref _edgeValue);
 
@@ -51,24 +51,24 @@ namespace PainterTool.MeshEditing
             if (_edgeValue == 1 && "Set 0".PL().Click().UnfocusOnChange())
                 _edgeValue = 0;
 
-            pegi.Nl();
+            pegi.NL();
 
-            "Also do color".PL().ToggleIcon(ref _alsoDoColor).Nl();
+            "Also do color".PL().ToggleIcon(ref _alsoDoColor).NL();
 
             if (_alsoDoColor)
                 GlobalBrush.ColorSliders();
-            pegi.Nl();
+            pegi.NL();
 
          //   "Flexible Edge".PegiLabel("Edge type can be seen in Packaging profile (if any). Bevel shader doesn't have a Flexible edge.").ToggleIcon(                
             //     ref _editingFlexibleEdge).Nl();
 
-            if ("Clear".PL().ClickConfirm("Edge Clear").Nl())
+            if ("Clear".PL().ClickConfirm("Edge Clear").NL())
                 FillAll(0);
 
             pegi.Click(AddEdgesToEdgeFall);
             pegi.Click(AddEdgesToHideSeams);
 
-            pegi.Nl();
+            pegi.NL();
         }
 
         #endregion

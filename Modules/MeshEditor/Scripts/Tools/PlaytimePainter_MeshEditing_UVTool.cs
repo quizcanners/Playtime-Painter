@@ -61,17 +61,17 @@ namespace PainterTool.MeshEditing
         {
             var mm = Painter.MeshManager;
 
-            if (("Edited UV: " + mm.EditedUV + " (Click to switch)").PL().Click().Nl())
+            if (("Edited UV: " + mm.EditedUV + " (Click to switch)").PL().Click().NL())
                 mm.EditedUV = mm.EditedUV == 1 ? 0 : 1; // 1 - mm.editedUV;
 
-            if (!projectionUv && "Projection UV Start".PL().Click().Nl()) {
+            if (!projectionUv && "Projection UV Start".PL().Click().NL()) {
                 projectionUv = true;
                 UpdateUvPreview();
             }
 
             if (projectionUv) 
             {
-                if ("tiling".PL().Edit(ref tiling).Nl())
+                if ("tiling".PL().Edit(ref tiling).NL())
                     UpdateUvPreview();
 
                 if (preciseOffset)
@@ -80,11 +80,11 @@ namespace PainterTool.MeshEditing
                     Icon.Size.Click(()=> preciseOffset = !preciseOffset);
 
                 if (preciseOffset)
-                    "offset".ConstL().Edit(ref offset, -1, 1).Nl().OnChanged(()=> UpdateUvPreview());
+                    "offset".ConstL().Edit(ref offset, -1, 1).NL().OnChanged(()=> UpdateUvPreview());
                 else
-                    "offset".ConstL().Edit(ref offset).Nl().OnChanged(() => UpdateUvPreview());
+                    "offset".ConstL().Edit(ref offset).NL().OnChanged(() => UpdateUvPreview());
 
-                if ("Projection UV Stop".PL().Click().Nl()) {
+                if ("Projection UV Stop".PL().Click().NL()) {
                     projectionUv = false;
                     EditedMesh.Dirty = true;
                 }
@@ -94,11 +94,11 @@ namespace PainterTool.MeshEditing
                     "Use scroll wheel or XZ to change projection plane").F(pegi.EnvironmentNl).PL().Write_Hint();
             }
 
-            if ("Processors".PL().IsFoldout(ref meshProcessors).Nl())  {
+            if ("Processors".PL().IsFoldout(ref meshProcessors).NL())  {
 
                 if (projectionUv) {
 
-                    if ("Auto - Project All sides".PL(toolTip: "This will change UV of the entire mesh").ClickConfirm(confirmationTag: "Auto Project").Nl())
+                    if ("Auto - Project All sides".PL(toolTip: "This will change UV of the entire mesh").ClickConfirm(confirmationTag: "Auto Project").NL())
                     {
                         projectorNormalThreshold01 = 0.5f;
 
@@ -125,12 +125,12 @@ namespace PainterTool.MeshEditing
                     if (Icon.Done.Click("Auto apply to all"))
                         AutoProjectUVs(EditedMesh);
 
-                    pegi.Nl();
+                    pegi.NL();
 
-                    "To Auto-Generate LightmapUV(UV2), exit mesh editing (disable/enable component) and click GenerateUV2 before entering/insteadOf editing".PL().Write_Hint().Nl();
+                    "To Auto-Generate LightmapUV(UV2), exit mesh editing (disable/enable component) and click GenerateUV2 before entering/insteadOf editing".PL().Write_Hint().NL();
                 }
 
-                pegi.Nl();
+                pegi.NL();
 
                 if ("All UVs to 01 space".PL().Click())
                 {
@@ -140,7 +140,7 @@ namespace PainterTool.MeshEditing
                     EditedMesh.Dirty = true;
                 }
 
-                pegi.Nl();
+                pegi.NL();
             }
 
 

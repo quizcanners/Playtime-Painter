@@ -167,7 +167,7 @@ namespace PainterTool
 #else
                 "QC_USE_NETWORKING is disabled (to prevent unwanted android permissions)".PL().WriteWarning();
 
-                    pegi.Nl();
+                    pegi.NL();
 
                     if ("Enable QC_USE_NETWORKING".PL().Click())
                         QcUnity.SetPlatformDirective("QC_USE_NETWORKING", true);
@@ -230,7 +230,7 @@ namespace PainterTool
 
             "URL".ConstL().Edit(ref tmp);
             if (tmp.Length > 0)
-                Icon.Add.Click(() => StartDownload(tmp)).Nl();
+                Icon.Add.Click(() => StartDownload(tmp)).NL();
 
         }
 

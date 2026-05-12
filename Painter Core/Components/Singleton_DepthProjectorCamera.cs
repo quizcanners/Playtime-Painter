@@ -37,27 +37,27 @@ namespace PainterTool
             pegi.Toggle(ref pauseAutoUpdates, Icon.Play, Icon.Pause,
                 pauseAutoUpdates ? "Resume Updates" : "Pause Updates");
 
-            if (pegi.Nested_Inspect(RenderTextureBuffersManager.InspectDepthTarget).Nl())
+            if (pegi.Nested_Inspect(RenderTextureBuffersManager.InspectDepthTarget).NL())
                 UpdateDepthCamera();
 
             if (_projectorCamera)
             {
 
-                "Project from Camera".PL("Will always project from Play or Editor Camera").ToggleIcon(ref _projectFromMainCamera).Nl();
+                "Project from Camera".PL("Will always project from Play or Editor Camera").ToggleIcon(ref _projectFromMainCamera).NL();
 
                 if (_projectFromMainCamera)
-                    "Follow the mouse".PL().ToggleIcon(ref _centerOnMousePosition).Nl();
+                    "Follow the mouse".PL().ToggleIcon(ref _centerOnMousePosition).NL();
 
                 var fov = _projectorCamera.fieldOfView;
 
-                if ("FOV".ConstL().Edit(ref fov, 0.1f, 180f).Nl())
+                if ("FOV".ConstL().Edit(ref fov, 0.1f, 180f).NL())
                 {
 
                     _projectorCamera.fieldOfView = fov;
                 }
             }
 
-            "Requested updates".PL().Edit_List(depthUsers, ref _inspectedUser).Nl();
+            "Requested updates".PL().Edit_List(depthUsers, ref _inspectedUser).NL();
 
         }
 
@@ -72,14 +72,14 @@ namespace PainterTool
 
                 if (_centerOnMousePosition)
                 {
-                    pegi.Nl();
-                    "Off X".ConstL().Edit(ref _fromMouseOffset.x, -1, 1).Nl();
-                    "Off Y".ConstL().Edit(ref _fromMouseOffset.y, -1, 1).Nl();
+                    pegi.NL();
+                    "Off X".ConstL().Edit(ref _fromMouseOffset.x, -1, 1).NL();
+                    "Off Y".ConstL().Edit(ref _fromMouseOffset.y, -1, 1).NL();
                 }
 
             }
 
-            pegi.ClickHighlight(this).Nl();
+            pegi.ClickHighlight(this).NL();
         }
         
         #endregion
@@ -133,19 +133,19 @@ namespace PainterTool
         }
 
 
-        private readonly Gate.UnityTimeSinceStartup userUpdateGate = new(Gate.InitialValue.StartArmed);
-        private readonly Gate.UnityTimeSinceStartup updateGate = new(Gate.InitialValue.StartArmed);
+        private readonly Gate.UnityTimeSinceStartup userUpdateGate = new();
+        private readonly Gate.UnityTimeSinceStartup updateGate = new();
 
         public void ManagedUpdate() {
 
-            if (userToGetUpdate != null && userUpdateGate.TryUpdateIfTimePassed(1f))
+            if (userToGetUpdate != null && userUpdateGate.TryConsume_IfElapsedOrFirst(1f))
             {
                 logger.Log( "Could not return to user {0}".F(userToGetUpdate));
                 
                 userToGetUpdate = null;
             }
 
-            if (_projectorCamera && userToGetUpdate == null && updateGate.TryUpdateIfTimePassed(0.25f)) 
+            if (_projectorCamera && userToGetUpdate == null && updateGate.TryConsume_IfElapsedOrFirst(0.25f)) 
             {
                 if (!pauseAutoUpdates)
                     TryGetNextUser();
@@ -287,7 +287,7 @@ namespace PainterTool
                     Debug.LogException(ex);
                 }
 
-                userUpdateGate.Update();
+                userUpdateGate.Start();
 
                 userToGetUpdate = null;
 
@@ -459,13 +459,13 @@ namespace PainterTool
         private Camera inspectedCamera;
         void IPEGI.Inspect() {
 
-            "Local".PL("Use local Position and rotation of the camera.").ToggleIcon(ref localTransform).Nl();
-            "Position: {0}".F(position).PL().Nl();
-            "Rotation: {0}".F(rotation).PL().Nl();
+            "Local".PL("Use local Position and rotation of the camera.").ToggleIcon(ref localTransform).NL();
+            "Position: {0}".F(position).NL();
+            "Rotation: {0}".F(rotation).NL();
 
-            "FOV".ConstL().Edit(ref fieldOfView, 60, 180).Nl();
+            "FOV".ConstL().Edit(ref fieldOfView, 60, 180).NL();
 
-            "Range".PL().Edit_Range(ref nearPlane, ref farPlane).Nl();
+            "Range".PL().Edit_Range(ref nearPlane, ref farPlane).NL();
             
             "Tmp Camera".PL().Edit(ref inspectedCamera);
 
@@ -476,7 +476,7 @@ namespace PainterTool
                     From(inspectedCamera);
             }
 
-            pegi.Nl();
+            pegi.NL();
         }
         
         #endregion

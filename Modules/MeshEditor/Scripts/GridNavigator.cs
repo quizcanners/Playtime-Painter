@@ -429,10 +429,10 @@ namespace PainterTool.MeshEditing
         public override void Inspect()
         {
             "vertexPointMaterial".PL().Write(vertexPointMaterial);
-            pegi.Nl();
-            "vertexPrefab".PL().Edit(ref vertPrefab).Nl();
-            "pointedVertex".PL().Edit(ref pointedVertex.go).Nl();
-            "SelectedVertex".PL().Edit(ref selectedVertex.go).Nl();
+            pegi.NL();
+            "vertexPrefab".PL().Edit(ref vertPrefab).NL();
+            "pointedVertex".PL().Edit(ref pointedVertex.go).NL();
+            "SelectedVertex".PL().Edit(ref selectedVertex.go).NL();
         }
 
     }

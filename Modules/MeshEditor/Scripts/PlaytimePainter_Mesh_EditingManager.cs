@@ -767,11 +767,11 @@ namespace PainterTool.MeshEditing
 
                 MeshPainting.target.Inspect_ConvexMeshCheckWarning();
 
-                pegi.Nl();
+                pegi.NL();
 
                 MeshPainting.target.Inspect_PreviewShaderToggle();
 
-                if (!MeshPainting.target.NotUsingPreview && "Preview".ConstL().Select(ref MeshShaderMode.selected, MeshShaderMode.AllModes).Nl())
+                if (!MeshPainting.target.NotUsingPreview && "Preview".ConstL().Select(ref MeshShaderMode.selected, MeshShaderMode.AllModes).NL())
                     MeshShaderMode.ApplySelected();
 
                 var previousTool = MeshTool;
@@ -795,18 +795,18 @@ namespace PainterTool.MeshEditing
                      "changing mesh profile and everything that doesn't require direct input from mouse over the object. It is recommended to edit the object separately from the skinned mesh."
                         , "Skinned mesh detected");
 
-                pegi.Nl();
+                pegi.NL();
 
                 var mt = MeshTool;
 
                 mt.Inspect();
 
-                pegi.Nl();
+                pegi.NL();
 
                 foreach (var p in CameraModuleBase.MeshToolPlugins)
-                    pegi.Nested_Inspect(() => p.MeshToolInspection(mt)).Nl();
+                    pegi.Nested_Inspect(() => p.MeshToolInspection(mt)).NL();
 
-                pegi.Nl();
+                pegi.NL();
 
                 Grid.vertexPointMaterial.color = MeshTool.VertexColor;
                 //Grid.vertexPointMaterial.SetColor("_Color", MeshTool.VertexColor);
@@ -824,7 +824,7 @@ namespace PainterTool.MeshEditing
         {
             var changed = pegi.ChangeTrackStart();
 
-            if ("Mesh ".PL().IsConditionally_Entered(canEnter: editedMesh != null).Nl())
+            if ("Mesh ".PL().IsConditionally_Entered(canEnter: editedMesh != null).NL())
             {
                 using (contenxt.StartContext())
                 {
@@ -844,22 +844,22 @@ namespace PainterTool.MeshEditing
                         var exists = QcUnity.IsSavedAsAsset(mesh);
 
                         if ((exists ? Icon.Save : Icon.SaveAsNew)
-                            .Click(exists ? "Override original" : "Save Mesh As {0}".F(GenerateMeshSavePath())).Nl())
+                            .Click(exists ? "Override original" : "Save Mesh As {0}".F(GenerateMeshSavePath())).NL())
                             MeshPainting.target.SaveMesh();
 #endif
 
                         "Save Undo".PL().ToggleIcon(ref Painter.Data.saveMeshUndos);
                         if (Painter.Data.saveMeshUndos)
                             Icon.Warning.Draw("Can affect peformance");
-                        pegi.Nl();
+                        pegi.NL();
                     }
 
-                    editedMesh.Nested_Inspect().Nl();
+                    editedMesh.Nested_Inspect().NL();
 
-                    if ("Center".PL().IsEntered().Nl())
+                    if ("Center".PL().IsEntered().NL())
                     {
-                        "Offset Center by:".PL().Edit(ref _offset).Nl();
-                        if ("Modify".PL().Click().Nl())
+                        "Offset Center by:".PL().Edit(ref _offset).NL();
+                        if ("Modify".PL().Click().NL())
                         {
                             foreach (var v in EditedMesh.meshPoints)
                                 v.localPos += _offset;
@@ -870,7 +870,7 @@ namespace PainterTool.MeshEditing
 
                         }
 
-                        if ("Auto Center".PL().Click().Nl())
+                        if ("Auto Center".PL().Click().NL())
                         {
                             var avr = Vector3.zero;
                             foreach (var v in EditedMesh.meshPoints)
@@ -881,18 +881,18 @@ namespace PainterTool.MeshEditing
 
                     }
 
-                    if ("Combining meshes".PL().IsEntered().Nl())
+                    if ("Combining meshes".PL().IsEntered().NL())
                     {
 
                         if (!SelectedForMergePainters.Contains(MeshPainting.target))
                         {
-                            if ("Add To Group".PL("Add Mesh to the list of meshes to be merged").Click().Nl())
+                            if ("Add To Group".PL("Add Mesh to the list of meshes to be merged").Click().NL())
                                 SelectedForMergePainters.Add(MeshPainting.target);
 
                             if (!SelectedForMergePainters.IsNullOrEmpty())
                             {
 
-                                if (editedMesh.uv2DistributeRow < 2 && "Enable EV2 Distribution".PL("Each mesh's UV2 will be modified to use a unique portion of a texture.").ToggleInt(ref editedMesh.uv2DistributeRow).Nl())
+                                if (editedMesh.uv2DistributeRow < 2 && "Enable EV2 Distribution".PL("Each mesh's UV2 will be modified to use a unique portion of a texture.").ToggleInt(ref editedMesh.uv2DistributeRow).NL())
                                     editedMesh.uv2DistributeRow = Mathf.Max(2, (int)Mathf.Sqrt(SelectedForMergePainters.Count));
                                 else
                                 {
@@ -900,34 +900,34 @@ namespace PainterTool.MeshEditing
                                     {
                                         ("All added meshes will be distributed in " + editedMesh.uv2DistributeRow + " by " + editedMesh.uv2DistributeRow + " grid. By cancelling this added" +
                                             "meshes will have UVs unchanged and may use the same portion of Texture (sampled with UV2) as other meshes.").PL().Write_Hint();
-                                        if ("Cancel Distribution".PL().Click().Nl())
+                                        if ("Cancel Distribution".PL().Click().NL())
                                             editedMesh.uv2DistributeRow = 0;
                                     }
                                     else
                                     {
-                                        "Row:".PL("Will change UV2 so that every mesh will have it's own portion of a texture.", 25).Edit(ref editedMesh.uv2DistributeRow, 2, 16).Nl();
-                                        "Start from".PL().Edit(ref editedMesh.uv2DistributeCurrent).Nl();
+                                        "Row:".PL("Will change UV2 so that every mesh will have it's own portion of a texture.", 25).Edit(ref editedMesh.uv2DistributeRow, 2, 16).NL();
+                                        "Start from".PL().Edit(ref editedMesh.uv2DistributeCurrent).NL();
                                     }
 
                                     "Using {0} out of {1} spots".F(editedMesh.uv2DistributeCurrent + SelectedForMergePainters.Count + 1, editedMesh.uv2DistributeRow * editedMesh.uv2DistributeRow)
-                                        .PL().Nl();
+                                        .NL();
 
                                 }
                             }
                         }
                         else
                         {
-                            if (SelectedForMergePainters.Count > 1 && "Merge!".PL().Click().Nl())
+                            if (SelectedForMergePainters.Count > 1 && "Merge!".PL().Click().NL())
                                 MergeSelected();
 
-                            if ("Remove from Merge Group".PL().Click().Nl())
+                            if ("Remove from Merge Group".PL().Click().NL())
                                 SelectedForMergePainters.Remove(MeshPainting.target);
 
                         }
 
                         if (SelectedForMergePainters.Count > 1)
                         {
-                            "Current merging group:".PL().Nl();
+                            "Current merging group:".NL();
                             for (var i = 0; i < SelectedForMergePainters.Count; i++)
                                 if (!SelectedForMergePainters[i] || Icon.Delete.Click(25))
                                 {
@@ -936,14 +936,14 @@ namespace PainterTool.MeshEditing
                                 }
                                 else
                                 {
-                                    SelectedForMergePainters[i].gameObject.name.PL().Nl();
+                                    SelectedForMergePainters[i].gameObject.name.NL();
                                 }
                         }
 
                     }
 
                     var mats = MeshPainting.target.Materials;
-                    if ("Combining Sub Meshes".PL().IsConditionally_Entered(mats.Length > 1).Nl())
+                    if ("Combining Sub Meshes".PL().IsConditionally_Entered(mats.Length > 1).NL())
                     {
 
                         "Select which materials should transfer color into vertex color".PL().Write_Hint();
@@ -955,7 +955,7 @@ namespace PainterTool.MeshEditing
                             var m = mats.TryGet(i);
 
                             if (!m)
-                                "Null".PL().Nl();
+                                "Null".NL();
                             else
                             {
                                 var md = m.GetMaterialPainterMeta();
@@ -974,7 +974,7 @@ namespace PainterTool.MeshEditing
                                     Icon.Warning.Draw("There are more materials then sub meshes on the mesh");
                             }
 
-                            pegi.Nl();
+                            pegi.NL();
                         }
 
                         if ("Merge All Submeshes".PL().Click())
@@ -983,12 +983,12 @@ namespace PainterTool.MeshEditing
 
                     }
 
-                    pegi.Nl();
+                    pegi.NL();
 
-                    if (!Application.isPlaying && "Debug".PL().IsFoldout().Nl())
+                    if (!Application.isPlaying && "Debug".PL().IsFoldout().NL())
                     {
                         Grid.Nested_Inspect();
-                        "Max Vertex Markers ".PL().Edit(ref verticesShowMax).Nl();
+                        "Max Vertex Markers ".PL().Edit(ref verticesShowMax).NL();
                     }
                 }
             }
@@ -1019,7 +1019,7 @@ namespace PainterTool.MeshEditing
             else
                 Icon.RedoDisabled.Click("Nothing to Redo", 25);
 
-            pegi.Nl();
+            pegi.NL();
         }
         
         #endregion
