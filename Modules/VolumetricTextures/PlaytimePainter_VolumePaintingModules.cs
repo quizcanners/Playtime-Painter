@@ -33,10 +33,10 @@ namespace PainterTool {
 
             private float smoothing;
 
-            private static readonly ShaderName _preview = new ("Playtime Painter/Editor/Preview/Volume");
-            private static readonly ShaderName _brushDoubleBuffer = new ("Playtime Painter/Editor/Brush/Volume");
-            private static readonly ShaderName _brushSingleBuffer = new ("Playtime Painter/Editor/Brush/Single Buffer/Volume");
-            private static readonly ShaderName _brushShaderForRayTrace = new ("Playtime Painter/Editor/Brush/Volume_RayTrace");
+            private static readonly ShaderName _preview = new ("Playtime Painter/Editor/Preview/Volume", SO_PainterDataAndConfig.ResolveShader);
+            private static readonly ShaderName _brushDoubleBuffer = new ("Playtime Painter/Editor/Brush/Volume", SO_PainterDataAndConfig.ResolveShader);
+            private static readonly ShaderName _brushSingleBuffer = new ("Playtime Painter/Editor/Brush/Single Buffer/Volume", SO_PainterDataAndConfig.ResolveShader);
+            private static readonly ShaderName _brushShaderForRayTrace = new ("Playtime Painter/Editor/Brush/Volume_RayTrace", SO_PainterDataAndConfig.ResolveShader);
 
             #region Encode & Decode
 

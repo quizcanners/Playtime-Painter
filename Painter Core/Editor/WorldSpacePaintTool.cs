@@ -17,6 +17,14 @@ namespace PainterTool
         internal static WorldSpacePaintTool Active { get; private set; }
 
         private const float MinimumRadius = 0.0001f;
+        private const int CursorSize = 32;
+        private const float PaletteButtonWidth = 24f;
+        private static readonly int BrushControl = "WorldSpacePaint".GetHashCode();
+        private static readonly GUIContent RadiusLabel = new GUIContent("Radius", "World units. Use [ and ] in the Scene view to resize the brush.");
+        private static GUIContent _undoIcon;
+        private static GUIContent _redoIcon;
+        private static GUIContent _revertIcon;
+        private static GUIContent _applyIcon;
 
         [SerializeField] private Color _color = Color.white;
         [SerializeField] private float _radius = 0.25f;
@@ -38,6 +46,7 @@ namespace PainterTool
         private bool _srgb;
         private bool _dirty;
         private bool _undoDirty;
+        private bool _strokeUndone;
         private bool _painting;
         private bool _hasPreviousHit;
         private Vector3 _previousHit;
@@ -45,6 +54,10 @@ namespace PainterTool
         private int _submesh;
         private int _hotControl;
         private SceneView _strokeView;
+        private SceneView _cursorView;
+        private VisualElement _cursorViewport;
+        private StyleCursor _previousCursor;
+        private Texture2D _brushCursor;
 
         public override GUIContent toolbarIcon =>
             _icon ??= new GUIContent(EditorGUIUtility.IconContent("Grid.PaintTool").image ?? Icon.Painter.GetIcon().texture,
@@ -60,7 +73,16 @@ namespace PainterTool
             Active = this;
             _renderer = (MeshRenderer)target;
             _filter = _renderer.GetComponent<MeshFilter>();
+            var materials = _renderer.sharedMaterials;
             _submesh = 0;
+            for (int i = 0; i < Mathf.Min(materials.Length, _filter.sharedMesh.subMeshCount); i++)
+                if (GetTextureProperty(materials[i]) != null)
+                {
+                    _submesh = i;
+                    break;
+                }
+            SceneView.beforeSceneGui += BeforeSceneGUI;
+            SceneView.RepaintAll();
         }
 
         public override void OnWillBeDeactivated() => EndSession();
@@ -68,8 +90,13 @@ namespace PainterTool
 
         private void EndSession()
         {
+            SceneView.beforeSceneGui -= BeforeSceneGUI;
             EndStroke();
             ReleasePreview();
+            RestoreCursor();
+            if (_brushCursor)
+                DestroyImmediate(_brushCursor);
+            _brushCursor = null;
 
             if (_pickScene.IsValid())
             {
@@ -93,6 +120,7 @@ namespace PainterTool
             _brush = null;
             _sourceMaterial = null;
             _dirty = false;
+            _strokeUndone = false;
             SceneView.RepaintAll();
         }
 
@@ -161,19 +189,41 @@ namespace PainterTool
             return true;
         }
 
+        // Capture the stroke before Unity's rectangle selection handles the same mouse press.
+        private void BeforeSceneGUI(SceneView view)
+        {
+            if (Event.current.type != EventType.Repaint)
+                HandleSceneGUI(view);
+        }
+
         public override void OnToolGUI(EditorWindow window)
         {
-            if (window is not SceneView sceneView || !_renderer || !_filter || (_strokeView && _strokeView != sceneView))
+            if (window is SceneView view && Event.current.type == EventType.Repaint)
+                HandleSceneGUI(view);
+        }
+
+        private void HandleSceneGUI(SceneView sceneView)
+        {
+            if (!_renderer || !_filter || (_strokeView && _strokeView != sceneView))
                 return;
 
             if (EditorApplication.isPlayingOrWillChangePlaymode || !_renderer.enabled || !_renderer.gameObject.activeInHierarchy)
             {
                 EndStroke();
+                if (_cursorView == sceneView)
+                    RestoreCursor();
                 return;
             }
 
             var evt = Event.current;
-            int control = GUIUtility.GetControlID(FocusType.Passive);
+
+            if (evt.type == EventType.KeyDown && evt.modifiers == EventModifiers.None &&
+                !EditorGUIUtility.editingTextField && (evt.keyCode == KeyCode.LeftBracket || evt.keyCode == KeyCode.RightBracket))
+            {
+                SetRadius(_radius * (evt.keyCode == KeyCode.LeftBracket ? 0.8f : 1.25f));
+                evt.Use();
+                return;
+            }
 
             if (_hotControl != 0 && ((evt.type == EventType.MouseUp && evt.button == 0) ||
                                     (evt.type == EventType.KeyDown && evt.keyCode == KeyCode.Escape)))
@@ -183,13 +233,18 @@ namespace PainterTool
                 return;
             }
 
-            if (evt.alt || (evt.button != 0 && evt.isMouse))
+            if (Tools.viewToolActive || evt.alt || (evt.isMouse && (evt.button != 0 || evt.shift || evt.command || evt.control)))
             {
                 _hasPreviousHit = false;
+                if (_cursorView == sceneView)
+                    RestoreCursor();
                 return;
             }
 
-            bool isPointerEvent = evt.type is EventType.Layout or EventType.MouseMove or EventType.Repaint or
+            if (evt.type == EventType.MouseLeaveWindow && _cursorView == sceneView)
+                RestoreCursor();
+
+            bool isPointerEvent = evt.type is EventType.MouseMove or EventType.Repaint or
                 EventType.MouseDown or EventType.MouseDrag;
             if (!isPointerEvent)
                 return;
@@ -197,7 +252,11 @@ namespace PainterTool
             var mesh = _filter.sharedMesh;
             var materials = _renderer.sharedMaterials;
             if (!mesh || _submesh >= mesh.subMeshCount || _submesh >= materials.Length)
+            {
+                if (_cursorView == sceneView)
+                    RestoreCursor();
                 return;
+            }
             var material = materials[_submesh];
             var property = GetTextureProperty(material);
 
@@ -209,26 +268,25 @@ namespace PainterTool
                 !TryHit(HandleUtility.GUIPointToWorldRay(evt.mousePosition), mesh, matrix, out var point, out var normal, out var uv))
             {
                 _hasPreviousHit = false;
+                if (_cursorView == sceneView)
+                    RestoreCursor();
                 if (evt.type == EventType.MouseMove)
-                    window.Repaint();
+                    sceneView.Repaint();
                 return;
             }
 
-            if (evt.type == EventType.Layout)
+            if (evt.type == EventType.Repaint && EditorWindow.mouseOverWindow == sceneView)
             {
-                HandleUtility.AddDefaultControl(control);
-                return;
-            }
-
-            if (evt.type == EventType.Repaint)
-            {
-                using (new Handles.DrawingScope(_color))
-                    Handles.DrawWireDisc(point, normal, _radius);
+                ApplyBrushCursor(sceneView);
+                using (new Handles.DrawingScope(Color.black))
+                    Handles.DrawWireDisc(point, normal, _radius, 2.5f);
+                using (new Handles.DrawingScope(Color.white))
+                    Handles.DrawWireDisc(point, normal, _radius, 1f);
             }
             if (evt.type == EventType.MouseMove)
-                window.Repaint();
+                sceneView.Repaint();
 
-            bool start = evt.type == EventType.MouseDown && HandleUtility.nearestControl == control && GUIUtility.hotControl == 0;
+            bool start = evt.type == EventType.MouseDown && GUIUtility.hotControl == 0;
             if (!start && (evt.type != EventType.MouseDrag || !_painting || GUIUtility.hotControl != _hotControl))
                 return;
 
@@ -240,7 +298,8 @@ namespace PainterTool
                 _undo ??= RenderTexture.GetTemporary(_canvas.descriptor);
                 Graphics.Blit(_canvas, _undo);
                 _undoDirty = _dirty;
-                GUIUtility.hotControl = _hotControl = control;
+                _strokeUndone = false;
+                GUIUtility.hotControl = _hotControl = GUIUtility.GetControlID(BrushControl, FocusType.Passive);
                 _painting = true;
                 _strokeView = sceneView;
             }
@@ -257,7 +316,58 @@ namespace PainterTool
             _dirty = _hasPreviousHit = true;
             _previousHit = point;
             evt.Use();
-            window.Repaint();
+            sceneView.Repaint();
+        }
+
+        private void ApplyBrushCursor(SceneView sceneView)
+        {
+            if (_cursorView == sceneView)
+                return;
+
+            var viewport = sceneView.rootVisualElement.Q<IMGUIContainer>("unity-scene-view-camera-rect");
+            if (viewport == null)
+                return;
+
+            RestoreCursor();
+            if (!_brushCursor)
+            {
+                var icon = Icon.Painter.GetIcon().texture;
+                if (!icon)
+                    return;
+
+                var buffer = RenderTexture.GetTemporary(CursorSize, CursorSize);
+                var previous = RenderTexture.active;
+                try
+                {
+                    Graphics.Blit(icon, buffer);
+                    RenderTexture.active = buffer;
+                    _brushCursor = new Texture2D(CursorSize, CursorSize, TextureFormat.RGBA32, false)
+                    {
+                        alphaIsTransparency = true,
+                        hideFlags = HideFlags.HideAndDontSave
+                    };
+                    _brushCursor.ReadPixels(new Rect(0, 0, CursorSize, CursorSize), 0, 0);
+                    _brushCursor.Apply(false);
+                }
+                finally
+                {
+                    RenderTexture.active = previous;
+                    RenderTexture.ReleaseTemporary(buffer);
+                }
+            }
+
+            _cursorView = sceneView;
+            _cursorViewport = viewport;
+            _previousCursor = viewport.style.cursor;
+            viewport.style.cursor = new UnityEngine.UIElements.Cursor { texture = _brushCursor, hotspot = new Vector2(3, 26) };
+        }
+
+        private void RestoreCursor()
+        {
+            if (_cursorViewport != null)
+                _cursorViewport.style.cursor = _previousCursor;
+            _cursorViewport = null;
+            _cursorView = null;
         }
 
         private bool TryStartPreview(Material material, string property)
@@ -320,7 +430,7 @@ namespace PainterTool
                     var entries = new string[count];
                     for (int i = 0; i < count; i++)
                         entries[i] = materials[i] ? materials[i].name : $"Slot {i + 1}";
-                    int selected = EditorGUILayout.Popup("Material", Mathf.Min(_submesh, count - 1), entries);
+                    int selected = EditorGUILayout.Popup(Mathf.Min(_submesh, count - 1), entries);
                     if (selected != _submesh)
                     {
                         ReleasePreview();
@@ -329,51 +439,82 @@ namespace PainterTool
                 }
             }
 
-            if (_submesh >= count || GetTextureProperty(materials[_submesh]) == null)
+            var material = _submesh < count ? materials[_submesh] : null;
+            var property = GetTextureProperty(material);
+            if (property == null)
             {
                 EditorGUILayout.HelpBox("Choose a material with a Base Map or Main Texture.", MessageType.Info);
                 return;
             }
 
-            _color = EditorGUILayout.ColorField("Color", _color);
-            EditorGUI.BeginChangeCheck();
+            _undoIcon ??= new GUIContent(Icon.Undo.GetIcon().texture, "Undo the last stroke");
+            _redoIcon ??= new GUIContent(Icon.Redo.GetIcon().texture, "Redo the last stroke");
+            _revertIcon ??= new GUIContent(Icon.Refresh.GetIcon().texture, "Revert the unsaved preview");
+            _applyIcon ??= new GUIContent(Icon.Save.GetIcon().texture, "Save & Apply…");
+
             using (new EditorGUILayout.HorizontalScope())
             {
-                EditorGUILayout.LabelField("Radius");
-                float radius = EditorGUILayout.DelayedFloatField(_radius, GUILayout.Width(65));
-                if (!float.IsNaN(radius) && !float.IsInfinity(radius))
-                    _radius = Mathf.Max(MinimumRadius, radius);
+                var swatch = EditorGUILayout.GetControlRect(false, EditorGUIUtility.singleLineHeight, GUILayout.Width(48f));
+                _color = EditorGUI.ColorField(swatch, GUIContent.none, _color, false, true, false);
+                GUILayout.FlexibleSpace();
+                if (PaletteButton(_undoIcon, _undo && !_strokeUndone))
+                    ToggleStrokeHistory();
+                if (PaletteButton(_redoIcon, _undo && _strokeUndone))
+                    ToggleStrokeHistory();
+                if (PaletteButton(_revertIcon, _canvas))
+                    ReleasePreview();
+                if (PaletteButton(_applyIcon, _dirty))
+                    SaveAndApply();
+            }
+
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                EditorGUILayout.LabelField(RadiusLabel);
+                SetRadius(EditorGUILayout.DelayedFloatField(_radius, GUILayout.Width(65)));
             }
 
             float sliderMax = Mathf.Max(MinimumRadius * 2f, Mathf.Max(_renderer.bounds.extents.magnitude, _radius));
             Rect sliderRect = EditorGUILayout.GetControlRect(false, EditorGUIUtility.singleLineHeight);
-            _radius = GUI.HorizontalSlider(sliderRect, _radius, MinimumRadius, sliderMax);
-            if (EditorGUI.EndChangeCheck())
-                SceneView.RepaintAll();
+            SetRadius(GUI.HorizontalSlider(sliderRect, _radius, MinimumRadius, sliderMax));
 
-            if (_dirty)
-                EditorGUILayout.LabelField("Unsaved preview", EditorStyles.miniLabel);
-
-            using (new EditorGUI.DisabledScope(_painting))
             using (new EditorGUILayout.HorizontalScope())
             {
-                using (new EditorGUI.DisabledScope(!_undo))
-                    if (GUILayout.Button("Undo Stroke"))
-                    {
-                        Graphics.Blit(_undo, _canvas);
-                        _dirty = _undoDirty;
-                        Release(ref _undo);
-                        SceneView.RepaintAll();
-                    }
-
-                using (new EditorGUI.DisabledScope(!_canvas))
-                    if (GUILayout.Button("Discard"))
-                        ReleasePreview();
-
-                using (new EditorGUI.DisabledScope(!_dirty))
-                    if (GUILayout.Button("Save & Apply…"))
-                        SaveAndApply();
+                string textureLabel = property == "_BaseMap" ? "Base Map" : "Main Texture";
+                GUILayout.Label(new GUIContent(count == 1 ? material.name : textureLabel, textureLabel), EditorStyles.miniLabel);
+                GUILayout.FlexibleSpace();
+                if (_dirty)
+                    GUILayout.Label("Unsaved", EditorStyles.miniLabel);
             }
+        }
+
+        private bool PaletteButton(GUIContent icon, bool enabled)
+        {
+            using (new EditorGUI.DisabledScope(!enabled || _painting))
+                return GUILayout.Button(icon, EditorStyles.miniButton, GUILayout.Width(PaletteButtonWidth),
+                    GUILayout.Height(EditorGUIUtility.singleLineHeight));
+        }
+
+        private void SetRadius(float radius)
+        {
+            if (float.IsNaN(radius) || float.IsInfinity(radius))
+                return;
+
+            radius = Mathf.Max(MinimumRadius, radius);
+            if (radius == _radius)
+                return;
+
+            _radius = radius;
+            SceneView.RepaintAll();
+        }
+
+        private void ToggleStrokeHistory()
+        {
+            Graphics.Blit(_canvas, _previous);
+            Graphics.Blit(_undo, _canvas);
+            Graphics.Blit(_previous, _undo);
+            (_dirty, _undoDirty) = (_undoDirty, _dirty);
+            _strokeUndone = !_strokeUndone;
+            SceneView.RepaintAll();
         }
 
         private void SaveAndApply()
@@ -443,7 +584,7 @@ namespace PainterTool
         public override VisualElement CreatePanelContent()
         {
             var controls = new IMGUIContainer(() => WorldSpacePaintTool.Active?.DrawSettings());
-            controls.style.minWidth = 255;
+            controls.style.width = 184;
             return controls;
         }
     }

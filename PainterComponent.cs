@@ -34,10 +34,11 @@ namespace PainterTool
                 SO_PainterDataAndConfig.toolEnabled = value;
 
 #if UNITY_EDITOR
-                if (value)
+                if (value && !Application.isPlaying && UnityEditor.Selection.activeGameObject &&
+                    UnityEditor.Selection.activeGameObject.TryGetComponent<PainterComponent>(out _))
                 {
                     UnityEditor.EditorTools.ToolManager.SetActiveTool(typeof(PlaytimePainterEditorTool));
-                } else if (IsCurrentTool) 
+                } else if (!value && !Application.isPlaying && IsCurrentTool)
                 {
                     UnityEditor.EditorTools.ToolManager.RestorePreviousPersistentTool();
                 }

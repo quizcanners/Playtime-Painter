@@ -8,19 +8,23 @@ For a Git checkout, also import Quiz-cAnners into Assets and install Unity UI
 Use one copy of Quiz-cAnners per project.
 
 Tested Quiz-cAnners revision
-https://github.com/quizcanners/Quiz-cAnners/tree/8b805c2367b0af6dfbd310df99e85f3d3971b305
+https://github.com/quizcanners/Quiz-cAnners/tree/11161bfa50d214d0c7aea6e1c1f7c652457505e6
 
 WORLD SPACE PAINT
 
 Select an object with a Mesh Filter and a Mesh Renderer. In the Scene view's
-Tools overlay, select World Space Paint. Set the color and the world-space
-radius, then drag on the mesh. The tool paints the selected material's Base Map
+Tools overlay, click the World Space Paint brush and drag on the mesh. The
+brush palette opens in the Scene view when the tool is active. Set the color
+with the swatch and the world-space size with the Radius slider. The brush
+cursor marks the stroke position and its ring shows the footprint. Use [ and ] with the Scene view focused to
+resize the brush. The tool paints the selected material's Base Map
 or Main Texture using UV0. It works in URP and the Built-In Render Pipeline.
 
 Save & Apply creates a new PNG and a material beside it, then assigns the
 material to the selected slot. Unity Undo restores the previous assignment.
-Undo Stroke restores the last stroke in the preview. Discard or leaving the
-tool clears the unsaved preview. Save before switching tools or objects.
+Hover over an icon for its action. Undo and Redo step through the last
+preview stroke. Revert or leaving the tool clears the unsaved preview. Save
+before switching tools or objects.
 
 PROJECT SETUP
 
@@ -30,7 +34,8 @@ does not rename layers, change camera or Scene view visibility settings for the
 host, or set scripting defines. Texture downloads use QC_USE_NETWORKING when
 the host project enables it.
 
-The original PainterComponent workflow is described below.
+The Painter Component tool appears when a GameObject with a PainterComponent
+is selected. Use it for the original texture and mesh editing workflow.
 
 HOW TO PAINT:
 	* Attach PlaytimePainter Component to the GameObject you want to edit. Component's Inspector contains all the Texture
@@ -39,7 +44,7 @@ HOW TO PAINT:
 	* In 'Scene View' click 'Gizmos' on the top right and uncheck 'Selection Outline'. You'd want this when painting to see color more clearly.  
 
 	* There is an Online Documentation but most of it is being moved into the inspector (a '?' icons).
-	  With Unity 2019 the Painter is now enabled using tool select menu at the top left.
+	  Select Painter Component in the Scene view Tools overlay.
 
 IMPORTANT TO KNOW:
 	* Component more often prioratizes time-saving over being cautious. For example, it will automatically set "Is readable" 

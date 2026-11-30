@@ -65,16 +65,16 @@ namespace PainterTool
         [NonSerialized] public Shader blurAndSmudgeBufferBlit;
         [NonSerialized] public Shader projectorBrushBufferBlit;
 
-        [NonSerialized] public ShaderName brushBlit = new ("Playtime Painter/Editor/Brush/Blit");
-        [NonSerialized] public ShaderName brushAdd = new ("Playtime Painter/Editor/Brush/Add");
-        [NonSerialized] public ShaderName brushCopy = new ("Playtime Painter/Editor/Brush/Copy");
-        [NonSerialized] public ShaderName pixPerfectCopy = new ("Playtime Painter/Buffer Blit/Pixel Perfect Copy");
-        [NonSerialized] public ShaderName brushBufferCopy = new ("Playtime Painter/Editor/Buffer Blit/Copier");
-        [NonSerialized] public ShaderName brushBlitSmoothed = new ("Playtime Painter/Buffer Blit/Smooth");
-        [NonSerialized] public ShaderName brushDoubleBuffer = new ("Playtime Painter/Editor/Brush/DoubleBuffer");
-        [NonSerialized] public ShaderName brushDoubleBufferProjector = new ("Playtime Painter/Editor/Brush/DoubleBuffer_Projector");
-        [NonSerialized] public ShaderName brushBlurAndSmudge = new ("Playtime Painter/Editor/Brush/BlurN_Smudge");
-        [NonSerialized] public ShaderName inkColorSpread = new ("Playtime Painter/Editor/Brush/Double Buffered/Spread");
+        [NonSerialized] public ShaderName brushBlit = new ("Playtime Painter/Editor/Brush/Blit", ResolveShader);
+        [NonSerialized] public ShaderName brushAdd = new ("Playtime Painter/Editor/Brush/Add", ResolveShader);
+        [NonSerialized] public ShaderName brushCopy = new ("Playtime Painter/Editor/Brush/Copy", ResolveShader);
+        [NonSerialized] public ShaderName pixPerfectCopy = new ("Playtime Painter/Buffer Blit/Pixel Perfect Copy", ResolveShader);
+        [NonSerialized] public ShaderName brushBufferCopy = new ("Playtime Painter/Editor/Buffer Blit/Copier", ResolveShader);
+        [NonSerialized] public ShaderName brushBlitSmoothed = new ("Playtime Painter/Buffer Blit/Smooth", ResolveShader);
+        [NonSerialized] public ShaderName brushDoubleBuffer = new ("Playtime Painter/Editor/Brush/DoubleBuffer", ResolveShader);
+        [NonSerialized] public ShaderName brushDoubleBufferProjector = new ("Playtime Painter/Editor/Brush/DoubleBuffer_Projector", ResolveShader);
+        [NonSerialized] public ShaderName brushBlurAndSmudge = new ("Playtime Painter/Editor/Brush/BlurN_Smudge", ResolveShader);
+        [NonSerialized] public ShaderName inkColorSpread = new ("Playtime Painter/Editor/Brush/Double Buffered/Spread", ResolveShader);
 
         [NonSerialized] public Shader bufferColorFill;
         [NonSerialized] public Shader bufferCopyR;
@@ -106,7 +106,7 @@ namespace PainterTool
 
         public void CheckShaders(bool forceReload = false)
         {
-            if (Application.isEditor) 
+            if (Application.isEditor && !Application.isPlaying)
             {
                 shadersToBuldWith.Clear();
             }
@@ -169,32 +169,42 @@ namespace PainterTool
 
           //  CheckShader(ref rayTraceOutput, "Playtime Painter/Editor/Replacement/ShadowDataOutput", forceReload);
 
-            this.SetToDirty();
+            if (!Application.isPlaying)
+                this.SetToDirty();
+        }
 
+        internal static Shader ResolveShader(string shaderName)
+        {
+            var data = Painter.Data;
+            if (data)
+                foreach (var shader in data.shadersToBuldWith)
+                    if (shader && shader.name == shaderName)
+                        return shader;
+
+            return Shader.Find(shaderName);
         }
 
         private void CheckShader(ref Shader shade, string path, bool forceReload = false)
         {
             if (forceReload || !shade)
             {
-                shade = Shader.Find(path);
+                shade = ResolveShader(path);
                 if (!shade)
                     Debug.LogError(QcLog.IsNull(shade, "{0} | {1}".F(path, nameof(CheckShader))));//"Could not find {0}".F(path));
             }
 #if UNITY_EDITOR
-            if (!dontIncludeShaderInBuild && shade)
+            if (!Application.isPlaying && !dontIncludeShaderInBuild && shade)
                 shadersToBuldWith.Add(shade);
 #endif
         }
 
         private void CheckShader(ref ShaderName shade, bool forceReload = false)
         {
-
-#if UNITY_EDITOR
             if (forceReload)
                 shade.Reload();
-            
-            if (!dontIncludeShaderInBuild)
+
+#if UNITY_EDITOR
+            if (!Application.isPlaying && !dontIncludeShaderInBuild && shade.Shader)
                 shadersToBuldWith.Add(shade.Shader);
 #endif
         }

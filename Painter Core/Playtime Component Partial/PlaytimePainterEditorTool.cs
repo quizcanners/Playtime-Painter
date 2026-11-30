@@ -12,32 +12,36 @@ namespace PainterTool
 
 #pragma warning disable IDE0018 // Inline variable declaration
 
-    // Tagging a class with the EditorTool attribute and no target type registers a global tool. Global tools are valid for any selection,
-    // and are accessible through the top left toolbar in the editor.
-    
-    [EditorTool(SO_PainterDataAndConfig.ToolName)]
+    [EditorTool("Painter Component", typeof(PainterComponent))]
     internal class PlaytimePainterEditorTool : EditorTool {
         private GUIContent m_IconContent;
 
         private void OnEnable() {
             m_IconContent = new GUIContent
             {
-                image = Icon.Painter.GetIcon().texture,
-                text = SO_PainterDataAndConfig.ToolName,
-                tooltip = "Add Playtime Painter Component to objects to edit their textures/meshes"
+                image = EditorGUIUtility.IconContent("EditCollider").image ?? Icon.Painter.GetIcon().texture,
+                text = "Painter Component",
+                tooltip = "Edit textures and meshes with the selected Painter component"
             };
         }
 
         public override GUIContent toolbarIcon => m_IconContent;
 
-        public override void OnToolGUI(EditorWindow window) {
-            PlaytimePainterSceneViewEditor.OnSceneGuiCombined();
-            
-            var p = PlaytimePainterSceneViewEditor.painter;
-            
-            if (p) 
-                p.FeedEvents(Event.current);
+        public override void OnActivated() => SceneView.RepaintAll();
 
+        public override void OnWillBeDeactivated()
+        {
+            PainterComponent.currentlyPaintedObjectPainter = null;
+            PlaytimePainterSceneViewEditor.painter = null;
+        }
+
+        public override void OnToolGUI(EditorWindow window)
+        {
+            if (window is not SceneView || !Painter.Data || target is not PainterComponent component)
+                return;
+
+            PlaytimePainterSceneViewEditor.painter = component;
+            PlaytimePainterSceneViewEditor.OnSceneGuiCombined();
         }
     }
 
