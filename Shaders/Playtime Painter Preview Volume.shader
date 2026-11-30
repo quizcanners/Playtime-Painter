@@ -27,7 +27,6 @@
 				#pragma fragment frag
 
 				#include "PlaytimePainter cg.cginc"
-				#include "Assets/The-Fire-Below/Common/Shaders/quizcanners_built_in.cginc"
 
 				sampler2D _qcPp_PreviewTex;
 				float4 _qcPp_PreviewTex_ST;
@@ -52,16 +51,31 @@
 					return o;
 				}
 
+				float2 VolumeSliceUV(float2 uv, float slice) {
+					float row = floor(slice * VOLUME_H_SLICES.w);
+					float column = slice - row * VOLUME_H_SLICES.x;
+					return (float2(column, row) + uv) * VOLUME_H_SLICES.w;
+				}
+
+				float4 SamplePackedVolume(sampler2D volume, float3 worldPos) {
+					float3 localPos = (worldPos - VOLUME_POSITION_N_SIZE.xyz) / max(VOLUME_POSITION_N_SIZE.w, 0.000001);
+					float2 uv = saturate((localPos.xz + VOLUME_H_SLICES.y) * VOLUME_H_SLICES.z);
+					float maxSlice = VOLUME_H_SLICES.x * VOLUME_H_SLICES.x - 1;
+					float height = clamp(localPos.y, 0, maxSlice);
+					float lower = floor(height);
+					float2 uv0 = VolumeSliceUV(uv, lower);
+					float2 uv1 = VolumeSliceUV(uv, min(lower + 1, maxSlice));
+					return lerp(tex2Dlod(volume, float4(uv0, 0, 0)), tex2Dlod(volume, float4(uv1, 0, 0)), frac(height));
+				}
+
 				float4 frag(v2f i) : COLOR{
 
 					float dist = length(i.worldPos.xyz - _WorldSpaceCameraPos.xyz);
 
 					float srcAlpha = 1;
 
-					float outOfBounds;
-
 					#if BLIT_MODE_COPY
-					_qcPp_brushColor = SampleVolume(_qcPp_SourceTexture, i.worldPos, VOLUME_POSITION_N_SIZE, VOLUME_H_SLICES, outOfBounds);
+					_qcPp_brushColor = SamplePackedVolume(_qcPp_SourceTexture, i.worldPos);
 					srcAlpha = _qcPp_brushColor.a;
 					#endif
 
@@ -70,7 +84,7 @@
 
 					alpha *= checkersFromWorldPosition(i.worldPos.xyz,dist);
 
-					col = SampleVolume(_qcPp_PreviewTex, i.worldPos, VOLUME_POSITION_N_SIZE, VOLUME_H_SLICES, outOfBounds);
+					col = SamplePackedVolume(_qcPp_PreviewTex, i.worldPos);
 
 					alpha *= saturate(positionToAlpha(i.worldPos));
 

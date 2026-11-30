@@ -13,7 +13,6 @@
 
 				CGPROGRAM
 
-				#include "Assets/The-Fire-Below/Common/Shaders/quizcanners_cg.cginc"
 				#include "PlaytimePainter cg.cginc"
 
 				#pragma vertex vert

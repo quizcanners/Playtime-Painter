@@ -7,7 +7,6 @@ using System;
 using System.Collections.Generic;
 #if UNITY_EDITOR
 using  UnityEditor;
-using UnityEditorInternal;
 #endif
 using UnityEngine;
 using UnityEngine.UI;
@@ -936,14 +935,8 @@ namespace PainterTool
                     enabled = true;
 
 #if UNITY_EDITOR
-                    var cs = GetComponents<Component>();
-
-                    foreach (var c in cs)
-                        if (c.GetType() != typeof(PainterComponent))
-                            InternalEditorUtility.SetIsInspectorExpanded(c, false);
-
-                    QcUnity.FocusOn(null);
-                    Singleton_PainterCamera.refocusOnThis = gameObject;
+                    PlaytimePainterSceneViewEditor.painter = this;
+                    SceneView.RepaintAll();
 #endif
 
                     CheckPreviewShader();

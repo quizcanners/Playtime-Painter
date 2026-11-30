@@ -17,7 +17,6 @@
 				#include "Lighting.cginc"
 				#include "UnityCG.cginc"
 				#include "AutoLight.cginc"
-				#include "Assets/The-Fire-Below/Common/Shaders/quizcanners_built_in.cginc"
 
 				#pragma multi_compile_fwdbase nolightmap nodirlightmap nodynlightmap novertexlight
 
@@ -144,9 +143,6 @@
 					smoothing = saturate((0.499-smoothing)*512/dist);
 					float val =  0.75+ abs(ind - o*2)*0.25*smoothing + 0.125*(1-smoothing);
 				  
-					float2 border = DetectEdge(i.edge);
-					float deEdge = 1 - border.y;
-					float deBorder = 1 - border.x;
 					
 					float mip = (0.5 *log2(dist*0.5));
 

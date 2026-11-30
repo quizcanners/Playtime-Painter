@@ -1,13 +1,28 @@
-Thank you for using Playtime Painter. 
+Playtime Painter
 
 INSTALLING
 
-	1) The directory for Playtime Painter should be as follows: Assets/Playtime Painter... 
-	Not critical, but a few shaders depend on .cginclude which can only be referenced by a path (relative to Assets folder).
- 
-	2) Unless you are getting this from Unity Asset Store, you'll need to pull one more repository:
-	https://github.com/quizcanners/Quiz-cAnners    - those are my core Utilities.
+Keep this folder and its .meta files under your Unity project's Assets folder.
+For a Git checkout, also import Quiz-cAnners into Assets and install Unity UI
+(com.unity.ugui), which the original PainterComponent uses for painting UI.
+Use one copy of Quiz-cAnners per project.
 
+Tested Quiz-cAnners revision
+https://github.com/quizcanners/Quiz-cAnners/tree/339d604b00b4162bfc1d3b320a51ede2b36b7798
+
+WORLD SPACE PAINT
+
+Select an object with a Mesh Filter and a Mesh Renderer. In the Scene view's
+Tools overlay, select World Space Paint. Set the color and the world-space
+radius, then drag on the mesh. The tool paints the selected material's Base Map
+or Main Texture using UV0. It works in URP and the Built-In Render Pipeline.
+
+Save & Apply creates a new PNG and a material beside it, then assigns the
+material to the selected slot. Unity Undo restores the previous assignment.
+Undo Stroke restores the last stroke in the preview. Discard or leaving the
+tool clears the unsaved preview. Save before switching tools or objects.
+
+The original PainterComponent workflow is described below.
 
 HOW TO PAINT:
 	* Attach PlaytimePainter Component to the GameObject you want to edit. Component's Inspector contains all the Texture

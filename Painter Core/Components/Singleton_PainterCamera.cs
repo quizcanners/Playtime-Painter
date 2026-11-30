@@ -738,7 +738,7 @@ namespace PainterTool {
         public AnimationCurve tmpCurve = new (new Keyframe(0, 0), new Keyframe(0.5f, 0.5f), new Keyframe(1, 1));
         
         public AnimationCurve InspectAnimationCurve(string role) {
-            role.PL().Edit_Property(() => tmpCurve, this);
+            role.PL().Edit_Property(nameof(tmpCurve), this);
             return tmpCurve;
         }
 
