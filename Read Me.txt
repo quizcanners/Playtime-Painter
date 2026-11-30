@@ -8,7 +8,7 @@ For a Git checkout, also import Quiz-cAnners into Assets and install Unity UI
 Use one copy of Quiz-cAnners per project.
 
 Tested Quiz-cAnners revision
-https://github.com/quizcanners/Quiz-cAnners/tree/339d604b00b4162bfc1d3b320a51ede2b36b7798
+https://github.com/quizcanners/Quiz-cAnners/tree/8b805c2367b0af6dfbd310df99e85f3d3971b305
 
 WORLD SPACE PAINT
 
@@ -21,6 +21,14 @@ Save & Apply creates a new PNG and a material beside it, then assigns the
 material to the selected slot. Unity Undo restores the previous assignment.
 Undo Stroke restores the last stroke in the preview. Discard or leaving the
 tool clears the unsaved preview. Save before switching tools or objects.
+
+PROJECT SETUP
+
+The Painting Manager uses the painting layer configured on its ScriptableObject.
+Choose that layer in the host project if you need a custom one. Playtime Painter
+does not rename layers, change camera or Scene view visibility settings for the
+host, or set scripting defines. Texture downloads use QC_USE_NETWORKING when
+the host project enables it.
 
 The original PainterComponent workflow is described below.
 

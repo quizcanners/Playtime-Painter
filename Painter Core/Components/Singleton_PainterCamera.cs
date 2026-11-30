@@ -45,14 +45,8 @@ namespace PainterTool {
         {
             var l = (Painter.Data ? Painter.Data.playtimePainterLayer : 30);
 
-            if (_mainCamera)
-                _mainCamera.SetMask(layerIndex: l, value: false); //cullingMask &= ~flag;
-
             if (painterCamera)
-                painterCamera.SetMaskRemoveOthers(layerIndex: l); //cullingMask = flag;
-
-            QcUnity.RenamingLayer(l, "Playtime Painter's Layer");
-            QcUnity.SetLayerMaskForSceneView(l, false);
+                painterCamera.SetMaskRemoveOthers(layerIndex: l);
 
             if (brushRenderer)
                 brushRenderer.gameObject.layer = l;
@@ -67,8 +61,6 @@ namespace PainterTool {
                 }
 
                 _mainCamera = value;
-
-                UpdateCullingMask();
             }
         }
 
@@ -527,6 +519,10 @@ namespace PainterTool {
                 if (!brushRenderer)
                     brushRenderer = Instantiate(brushPrefab.gameObject, transform).GetComponent<PlaytimePainter_RenderBrush>();
             }
+
+            brushRenderer.gameObject.SetActive(false);
+            if (_destinationBuffer)
+                _destinationBuffer.gameObject.SetActive(false);
 
             var tf = transform;
             tf.position = Vector3.up * 3000;
