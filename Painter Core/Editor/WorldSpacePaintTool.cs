@@ -16,6 +16,8 @@ namespace PainterTool
     {
         internal static WorldSpacePaintTool Active { get; private set; }
 
+        private const float MinimumRadius = 0.0001f;
+
         [SerializeField] private Color _color = Color.white;
         [SerializeField] private float _radius = 0.25f;
 
@@ -334,7 +336,21 @@ namespace PainterTool
             }
 
             _color = EditorGUILayout.ColorField("Color", _color);
-            _radius = Mathf.Max(0.0001f, EditorGUILayout.FloatField("Radius", _radius));
+            EditorGUI.BeginChangeCheck();
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                EditorGUILayout.LabelField("Radius");
+                float radius = EditorGUILayout.DelayedFloatField(_radius, GUILayout.Width(65));
+                if (!float.IsNaN(radius) && !float.IsInfinity(radius))
+                    _radius = Mathf.Max(MinimumRadius, radius);
+            }
+
+            float sliderMax = Mathf.Max(MinimumRadius * 2f, Mathf.Max(_renderer.bounds.extents.magnitude, _radius));
+            Rect sliderRect = EditorGUILayout.GetControlRect(false, EditorGUIUtility.singleLineHeight);
+            _radius = GUI.HorizontalSlider(sliderRect, _radius, MinimumRadius, sliderMax);
+            if (EditorGUI.EndChangeCheck())
+                SceneView.RepaintAll();
+
             if (_dirty)
                 EditorGUILayout.LabelField("Unsaved preview", EditorStyles.miniLabel);
 
