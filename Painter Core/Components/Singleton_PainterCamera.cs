@@ -307,6 +307,8 @@ namespace PainterTool {
             if (!useSingle)
                 RenderTextureBuffersManager.UpdateSecondBuffer();
 
+            if (blitMode is BlitModes.Custom)
+                SetShaderStrokeUv(command.Stroke);
             SHADER_BRUSH_UPDATE(command);
 
             TargetTexture = command.usedAlphaBuffer ? AlphaBuffer : textureMeta.CurrentRenderTexture();
@@ -325,10 +327,15 @@ namespace PainterTool {
             CurrentShader = shd;
         }
 
+        private static void SetShaderStrokeUv(Stroke stroke)
+        {
+            PainterShaderVariables.PREVIEW_BRUSH_UV_POS_FROM.GlobalValue = stroke.uvFrom.ToVector4(0, _previewAlpha);
+            PainterShaderVariables.PREVIEW_BRUSH_UV_POS_TO.GlobalValue = stroke.uvTo.ToVector4(0, _previewAlpha);
+        }
+
         internal static void SHADER_POSITION_AND_PREVIEW_UPDATE(Stroke st, bool hidePreview)
         {
-            PainterShaderVariables.PREVIEW_BRUSH_UV_POS_FROM.GlobalValue = st.uvFrom.ToVector4(0, _previewAlpha);
-            PainterShaderVariables.PREVIEW_BRUSH_UV_POS_TO.GlobalValue = st.uvTo.ToVector4(0, _previewAlpha);
+            SetShaderStrokeUv(st);
 
             if (hidePreview && Math.Abs(_previewAlpha) < float.Epsilon)
                 return;
