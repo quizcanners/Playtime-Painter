@@ -275,9 +275,11 @@ namespace PainterTool
                 return;
             }
 
+            if (evt.isMouse || EditorWindow.mouseOverWindow == sceneView)
+                ApplyBrushCursor(sceneView);
+
             if (evt.type == EventType.Repaint && EditorWindow.mouseOverWindow == sceneView)
             {
-                ApplyBrushCursor(sceneView);
                 using (new Handles.DrawingScope(Color.black))
                     Handles.DrawWireDisc(point, normal, _radius, 2.5f);
                 using (new Handles.DrawingScope(Color.white))
@@ -469,7 +471,7 @@ namespace PainterTool
 
             using (new EditorGUILayout.HorizontalScope())
             {
-                EditorGUILayout.LabelField(RadiusLabel);
+                GUILayout.Label(RadiusLabel, GUILayout.ExpandWidth(true));
                 SetRadius(EditorGUILayout.DelayedFloatField(_radius, GUILayout.Width(65)));
             }
 
