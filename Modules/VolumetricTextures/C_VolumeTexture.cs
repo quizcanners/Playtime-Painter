@@ -552,7 +552,7 @@ namespace PainterTool {
                             ToTextureArray();
                     }
                     else
-                        pegi.Edit_Property(() => cubeArray, this).NL();
+                        pegi.Edit_Property(nameof(cubeArray), this).NL();
 
                     var n = StringId;
                     if ("Name".ConstL().Edit_Delayed(ref n).NL())

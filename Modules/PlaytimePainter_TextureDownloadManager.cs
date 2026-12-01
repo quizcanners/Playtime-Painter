@@ -56,7 +56,8 @@ namespace PainterTool
 #if QC_USE_NETWORKING
                 if (_request != null)
                 {
-                    if (_request.isNetworkError || _request.isHttpError)
+                    if (_request.result is UnityWebRequest.Result.ConnectionError or UnityWebRequest.Result.ProtocolError
+                        or UnityWebRequest.Result.DataProcessingError)
                     {
 
                         _failed = true;
@@ -135,16 +136,16 @@ namespace PainterTool
                 TryGetTexture(out Texture tex);
 
                 if (_request != null)
-                    "Loading".PegiLabel().write(60);
+                    "Loading".PL(60).Write();
                 if (_failed)
-                    "Failed".PegiLabel().write(50);
+                    "Failed".PL(50).Write();
 
                 if (_texture)
                 {
-                    if (icon.Refresh.Click())
+                    if (Icon.Refresh.Click())
                         Start();
 
-                    if (_texture.Click())
+                    if (pegi.Click(_texture))
                         edited = ind;
 
                 }
@@ -153,24 +154,20 @@ namespace PainterTool
 
                     if (_failed)
                     {
-                        if (icon.Refresh.Click("Failed"))
+                        if (Icon.Refresh.Click("Failed"))
                             Start();
-                        "Failed ".F(_url).write(40);
+                        "Failed".PL(40).Write();
                     }
                     else
                     {
-                        icon.Active.write();
-                        "Loading ".PegiLabel().write(40);
+                        Icon.Active.Draw();
+                        "Loading".PL(40).Write();
                     }
 
                 }
 #else
-                "QC_USE_NETWORKING is disabled (to prevent unwanted android permissions)".PL().WriteWarning();
-
-                    pegi.NL();
-
-                    if ("Enable QC_USE_NETWORKING".PL().Click())
-                        QcUnity.SetPlatformDirective("QC_USE_NETWORKING", true);
+                "Texture downloads require the QC_USE_NETWORKING scripting define.".PL().Write_Hint();
+                pegi.NL();
 
 #endif
                 _url.PL().Write();

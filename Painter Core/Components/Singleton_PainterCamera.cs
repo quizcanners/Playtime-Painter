@@ -45,14 +45,8 @@ namespace PainterTool {
         {
             var l = (Painter.Data ? Painter.Data.playtimePainterLayer : 30);
 
-            if (_mainCamera)
-                _mainCamera.SetMask(layerIndex: l, value: false); //cullingMask &= ~flag;
-
             if (painterCamera)
-                painterCamera.SetMaskRemoveOthers(layerIndex: l); //cullingMask = flag;
-
-            QcUnity.RenamingLayer(l, "Playtime Painter's Layer");
-            QcUnity.SetLayerMaskForSceneView(l, false);
+                painterCamera.SetMaskRemoveOthers(layerIndex: l);
 
             if (brushRenderer)
                 brushRenderer.gameObject.layer = l;
@@ -67,8 +61,6 @@ namespace PainterTool {
                 }
 
                 _mainCamera = value;
-
-                UpdateCullingMask();
             }
         }
 
@@ -315,6 +307,8 @@ namespace PainterTool {
             if (!useSingle)
                 RenderTextureBuffersManager.UpdateSecondBuffer();
 
+            if (blitMode is BlitModes.Custom)
+                SetShaderStrokeUv(command.Stroke);
             SHADER_BRUSH_UPDATE(command);
 
             TargetTexture = command.usedAlphaBuffer ? AlphaBuffer : textureMeta.CurrentRenderTexture();
@@ -333,10 +327,15 @@ namespace PainterTool {
             CurrentShader = shd;
         }
 
+        private static void SetShaderStrokeUv(Stroke stroke)
+        {
+            PainterShaderVariables.PREVIEW_BRUSH_UV_POS_FROM.GlobalValue = stroke.uvFrom.ToVector4(0, _previewAlpha);
+            PainterShaderVariables.PREVIEW_BRUSH_UV_POS_TO.GlobalValue = stroke.uvTo.ToVector4(0, _previewAlpha);
+        }
+
         internal static void SHADER_POSITION_AND_PREVIEW_UPDATE(Stroke st, bool hidePreview)
         {
-            PainterShaderVariables.PREVIEW_BRUSH_UV_POS_FROM.GlobalValue = st.uvFrom.ToVector4(0, _previewAlpha);
-            PainterShaderVariables.PREVIEW_BRUSH_UV_POS_TO.GlobalValue = st.uvTo.ToVector4(0, _previewAlpha);
+            SetShaderStrokeUv(st);
 
             if (hidePreview && Math.Abs(_previewAlpha) < float.Epsilon)
                 return;
@@ -527,6 +526,10 @@ namespace PainterTool {
                 if (!brushRenderer)
                     brushRenderer = Instantiate(brushPrefab.gameObject, transform).GetComponent<PlaytimePainter_RenderBrush>();
             }
+
+            brushRenderer.gameObject.SetActive(false);
+            if (_destinationBuffer)
+                _destinationBuffer.gameObject.SetActive(false);
 
             var tf = transform;
             tf.position = Vector3.up * 3000;
@@ -738,7 +741,7 @@ namespace PainterTool {
         public AnimationCurve tmpCurve = new (new Keyframe(0, 0), new Keyframe(0.5f, 0.5f), new Keyframe(1, 1));
         
         public AnimationCurve InspectAnimationCurve(string role) {
-            role.PL().Edit_Property(() => tmpCurve, this);
+            role.PL().Edit_Property(nameof(tmpCurve), this);
             return tmpCurve;
         }
 
